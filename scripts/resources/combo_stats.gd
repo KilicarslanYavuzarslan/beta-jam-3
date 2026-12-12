@@ -4,12 +4,12 @@ extends Resource
 ## streak live on ComboManager.
 
 @export_group("Bar")
-## How much one hit fills the bar (0..1). 0.34 means three hits fill it.
-@export_range(0.05, 1.0, 0.01) var bar_per_hit: float = 0.34
+## How much one hit fills the bar (0..1). 0.2 means five hits fill it (one per snowball picture).
+@export_range(0.05, 1.0, 0.01) var bar_per_hit: float = 0.2
 ## Seconds after the last hit before the bar starts to drain.
 @export var bar_decay_delay: float = 3.0
 ## Seconds a full bar needs to drain to empty.
-@export var bar_decay_time: float = 2.0
+@export var bar_decay_time: float = 10.0
 
 @export_group("Streak and Snow Fever")
 ## Consecutive hits needed to start Snow Fever.

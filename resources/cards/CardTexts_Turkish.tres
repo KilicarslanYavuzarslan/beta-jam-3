@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="CardTextSet" format=3]
+[gd_resource type="Resource" script_class="CardTextSet" format=3 uid="uid://dw4lhxvxvw8iy"]
 
-[ext_resource type="Script" path="res://scripts/resources/card_text_set.gd" id="1_set"]
+[ext_resource type="Script" uid="uid://cgrspe5i3n0i6" path="res://scripts/resources/card_text_set.gd" id="1_set"]
 
 [resource]
 script = ExtResource("1_set")
 locale = "tr"
-more_ammo = "22"
-move_speed = "22"
-ball_speed = "22"
+more_ammo = "+ 4 kar"
+move_speed = "+ hareket hızı"
+ball_speed = "hızlı fırlatma"

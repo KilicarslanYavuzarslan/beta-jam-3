@@ -1,10 +1,8 @@
-[gd_resource type="Resource" script_class="CardData" format=3]
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://csq7vmaq40nb3"]
 
-[ext_resource type="Script" path="res://scripts/resources/card_data.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://bonjs4ko8sayv" path="res://scripts/resources/card_data.gd" id="1_card"]
 [ext_resource type="Texture2D" uid="uid://2h5hgk71kc1u" path="res://Art/new1/cards-20261212T124722Z-1-001/cards/cephanesayısıkartı.png" id="2_pic"]
 
 [resource]
 script = ExtResource("1_card")
 picture = ExtResource("2_pic")
-buff = 0
-amount = 4

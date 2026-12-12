@@ -5,7 +5,7 @@ extends Resource
 
 @export_group("Health and hits")
 ## Tap throws do 1 damage, charged throws 2: five taps or three charged hits.
-@export var max_health: int = 5
+@export var max_health: int = 4
 ## Seconds a hit fighter is frozen before it acts again.
 @export var stun_duration: float = 0.4
 ## Hits of at least this damage (charged throw, ultimate) also knock back.
