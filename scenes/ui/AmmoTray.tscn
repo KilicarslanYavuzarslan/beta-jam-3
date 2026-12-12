@@ -31,12 +31,3 @@ offset_right = 280.0
 offset_bottom = 60.0
 mouse_filter = 2
 color = Color(0.30980393, 0.16078432, 0.3372549, 1)
-
-[node name="ReloadHint" type="Label" parent="."]
-layout_mode = 0
-offset_top = 66.0
-offset_right = 280.0
-offset_bottom = 96.0
-mouse_filter = 2
-theme_override_font_sizes/font_size = 26
-text = "(R) to reload"

@@ -32,6 +32,8 @@
 [ext_resource type="Resource" path="res://resources/props/StumpProp.tres" id="93_stump"]
 [ext_resource type="Resource" path="res://resources/props/TreeDecoratedProp.tres" id="93_treedeco"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/ReloadHint.tscn" id="42_hint"]
+
 [node name="TheLevel" type="Node2D" unique_id=548905371]
 texture_filter = 1
 
@@ -164,6 +166,9 @@ world_bounds = Rect2i(0, -171, 2880, 272)
 [node name="AmmoTray" parent="HUD" unique_id=1909130659 node_paths=PackedStringArray("ammo") instance=ExtResource("4_tray")]
 ammo = NodePath("../../Player/Ammo")
 
+[node name="ReloadHint" parent="HUD" node_paths=PackedStringArray("ammo") instance=ExtResource("42_hint")]
+ammo = NodePath("../../Player/Ammo")
+
 [node name="ComboBar" parent="HUD" unique_id=730973952 instance=ExtResource("8_combobar")]
 
 [node name="SnowFeverConfetti" parent="HUD" unique_id=1415515108 instance=ExtResource("9_confetti")]
@@ -188,6 +193,10 @@ camera = NodePath("../GameCamera")
 [node name="PoliceProgress" type="Node" parent="." unique_id=910038529 node_paths=PackedStringArray("police")]
 script = ExtResource("41_police")
 police = NodePath("../Police")
+
+[node name="PoliceProgress2" type="Node" parent="." node_paths=PackedStringArray("police")]
+police = NodePath("../Police2")
+script = ExtResource("41_police")
 
 [node name="LevelProgress" type="Node" parent="." unique_id=1145195221]
 script = ExtResource("15_progress")

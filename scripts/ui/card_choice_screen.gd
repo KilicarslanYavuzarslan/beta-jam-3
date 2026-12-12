@@ -17,6 +17,9 @@ const OFFSCREEN_DROP := 700.0
 @export var card_view_scene: PackedScene
 
 var _views: Array[CardView] = []
+## Cards already taken: later offers only show the others.
+var _picked: Array[CardData] = []
+var _offer: Array[CardData] = []
 
 @onready var _dim: ColorRect = $Dim
 @onready var _title: Label = $Title
@@ -29,7 +32,11 @@ func _ready() -> void:
 
 
 func _on_events_police_cleared() -> void:
+	_offer = cards.filter(func(card: CardData) -> bool: return not _picked.has(card))
+	if _offer.is_empty():
+		return
 	get_tree().paused = true
+	modulate.a = 1.0
 	show()
 	_dim.modulate.a = 0.0
 	_title.modulate.a = 0.0
@@ -42,11 +49,11 @@ func _on_events_police_cleared() -> void:
 ## Cards start below the screen and fly into a gentle fan, one after another.
 func _deal_cards() -> void:
 	var centre := _card_row.size * 0.5
-	for i in cards.size():
+	for i in _offer.size():
 		var view: CardView = card_view_scene.instantiate()
 		_card_row.add_child(view)
-		view.setup(cards[i])
-		var offset := i - (cards.size() - 1) * 0.5
+		view.setup(_offer[i])
+		var offset := i - (_offer.size() - 1) * 0.5
 		view.rest_position = centre + Vector2(offset * SPACING, absf(offset) * FAN_DROP) - CARD_SIZE * 0.5
 		view.rest_rotation = offset * FAN_TILT
 		view.position = view.rest_position + Vector2(0.0, OFFSCREEN_DROP)
@@ -59,6 +66,7 @@ func _deal_cards() -> void:
 
 
 func _on_card_chosen(card: CardData) -> void:
+	_picked.append(card)
 	var middle := _card_row.size * 0.5 - CARD_SIZE * 0.5
 	var tween := create_tween().set_parallel(true)
 	for view in _views:
@@ -85,4 +93,7 @@ func _on_close_delay_timeout() -> void:
 
 func _close() -> void:
 	hide()
+	for view in _views:
+		view.queue_free()
+	_views.clear()
 	get_tree().paused = false

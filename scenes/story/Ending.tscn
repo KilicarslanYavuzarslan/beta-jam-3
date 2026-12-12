@@ -1,7 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="PackedScene" path="res://scenes/ui/StoryScene.tscn" id="1_story"]
-[ext_resource type="Resource" path="res://resources/story/EndingStory.tres" id="2_data"]
-
-[node name="Ending" instance=ExtResource("1_story")]
-story = ExtResource("2_data")
