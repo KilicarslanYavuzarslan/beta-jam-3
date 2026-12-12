@@ -22,21 +22,31 @@ var _reload_tween: Tween
 
 func _ready() -> void:
 	for i in ammo.stats.max_ammo:
-		var slot := TextureRect.new()
-		slot.texture = slot_icon
-		slot.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		slot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		slot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		slot.custom_minimum_size = SLOT_SIZE
-		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_slot_row.add_child(slot)
-		_slots.append(slot)
+		_add_slot()
+	ammo.capacity_changed.connect(_on_capacity_changed)
 	ammo.ammo_changed.connect(_on_ammo_changed)
 	ammo.reload_started.connect(_on_reload_started)
 	ammo.reload_finished.connect(_on_reload_finished)
 	ammo.throw_denied.connect(_on_throw_denied)
 	_reload_bar.hide()
-	_on_ammo_changed(ammo.current, ammo.stats.max_ammo)
+	_on_ammo_changed(ammo.current, ammo.max_ammo)
+
+
+func _on_capacity_changed(extra_slots: int) -> void:
+	for i in extra_slots:
+		_add_slot()
+
+
+func _add_slot() -> void:
+	var slot := TextureRect.new()
+	slot.texture = slot_icon
+	slot.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	slot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	slot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	slot.custom_minimum_size = SLOT_SIZE
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_slot_row.add_child(slot)
+	_slots.append(slot)
 
 
 func _on_ammo_changed(current: int, _maximum: int) -> void:

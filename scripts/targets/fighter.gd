@@ -151,6 +151,7 @@ func _enter_stunned() -> void:
 func _enter_down() -> void:
 	_end_windup()
 	_state = State.DOWN
+	Events.fighter_downed.emit(self)
 	_cooldown_timer.stop()
 	_state_timer.stop()
 	_path_timer.stop()

@@ -28,6 +28,13 @@ signal level_cleared
 ## The little sister at the end of the street was hit: the game is over.
 signal sister_killed
 
+# --- Cards ---
+## The last police fighter is down: the card choice appears.
+signal police_cleared
+signal fighter_downed(fighter: Node)
+## The player picked a card; whoever it buffs applies it.
+signal card_picked(card: CardData)
+
 # --- Player health ---
 signal player_health_changed(current: int, maximum: int)
 ## Player health reached zero: the death screen takes over.

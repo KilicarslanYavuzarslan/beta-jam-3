@@ -24,6 +24,11 @@ var _spent: bool = false
 var _travelled: float = 0.0
 
 
+## Card buff: call right after launch().
+func boost_speed(multiplier: float) -> void:
+	_speed *= multiplier
+
+
 ## Call once, right after adding the snowball to the scene tree.
 func launch(start: Vector2, direction: Vector2, flight_distance: float, stats: SnowballStats) -> void:
 	global_position = start

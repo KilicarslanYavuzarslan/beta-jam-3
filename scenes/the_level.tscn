@@ -31,6 +31,9 @@
 [ext_resource type="Resource" path="res://resources/props/StumpProp.tres" id="93_stump"]
 [ext_resource type="Resource" path="res://resources/props/TreeDecoratedProp.tres" id="93_treedeco"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/CardChoiceScreen.tscn" id="40_cards"]
+[ext_resource type="Script" path="res://scripts/systems/police_progress.gd" id="41_police"]
+
 [node name="TheLevel" type="Node2D" unique_id=548905371]
 texture_filter = 1
 
@@ -159,6 +162,8 @@ offset_bottom = -243.0
 
 [node name="HealthDisplay" parent="HUD" unique_id=1669261489 instance=ExtResource("18_health")]
 
+[node name="CardChoiceScreen" parent="HUD" instance=ExtResource("40_cards")]
+
 [node name="DeathScreen" parent="HUD" unique_id=687798612 instance=ExtResource("19_death")]
 
 [node name="ComboManager" parent="." unique_id=262392299 instance=ExtResource("12_combo")]
@@ -167,6 +172,9 @@ offset_bottom = -243.0
 script = ExtResource("13_feel")
 feel = ExtResource("14_feelres")
 camera = NodePath("../GameCamera")
+
+[node name="PoliceProgress" type="Node" parent="."]
+script = ExtResource("41_police")
 
 [node name="LevelProgress" type="Node" parent="." unique_id=1145195221]
 script = ExtResource("15_progress")
