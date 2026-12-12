@@ -1,6 +1,6 @@
 class_name SnowFeverConfetti
 extends Control
-## Placeholder confetti on both screen edges while Snow Fever is active
+## Soft fog drifting in from both screen edges while Snow Fever is active
 ## (M2 2.4). The emitters sit on anchored edge nodes, so they follow the
 ## screen size.
 

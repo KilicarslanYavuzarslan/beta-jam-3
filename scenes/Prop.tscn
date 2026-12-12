@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1_prop"]
+[ext_resource type="Resource" path="res://resources/props/TreeProp.tres" id="2_default"]
+
+[node name="Prop" type="StaticBody2D" groups=["props"]]
+z_index = 1
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_prop")
+data = ExtResource("2_default")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+centered = false
+
+[node name="Shape" type="CollisionShape2D" parent="."]

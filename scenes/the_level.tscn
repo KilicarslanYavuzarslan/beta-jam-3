@@ -21,6 +21,11 @@
 [ext_resource type="Texture2D" uid="uid://c3r7o1tkyrxtn" path="res://Art/Çevre Design-20261212T063133Z-1-001/Çevre Design/map boş.png" id="22_l0l8c"]
 [ext_resource type="Script" uid="uid://dxw6wgjm3r4ks" path="res://scripts/ui/aim_cursor.gd" id="90_aimcursor"]
 [ext_resource type="Texture2D" uid="uid://haeomodrssp0" path="res://resources/ui/aim_dot.png" id="91_aimdot"]
+[ext_resource type="PackedScene" path="res://scenes/Prop.tscn" id="92_prop"]
+[ext_resource type="Resource" path="res://resources/props/BenchProp.tres" id="93_bench"]
+[ext_resource type="Resource" path="res://resources/props/BushProp.tres" id="93_bush"]
+[ext_resource type="Resource" path="res://resources/props/StumpProp.tres" id="93_stump"]
+[ext_resource type="Resource" path="res://resources/props/TreeDecoratedProp.tres" id="93_treedeco"]
 
 [node name="TheLevel" type="Node2D" unique_id=548905371]
 texture_filter = 1
@@ -66,14 +71,6 @@ visible = false
 position = Vector2(2400, -180)
 size = Vector2(16, 360)
 
-[node name="Crate1" parent="." unique_id=1093321572 instance=ExtResource("6_wall")]
-position = Vector2(700, -20)
-size = Vector2(24, 24)
-
-[node name="Crate2" parent="." unique_id=1545838602 instance=ExtResource("6_wall")]
-position = Vector2(1400, 10)
-size = Vector2(24, 24)
-
 [node name="CivilianBarrierTop" parent="." unique_id=212610572 instance=ExtResource("6_wall")]
 visible = false
 position = Vector2(0, -100)
@@ -107,6 +104,10 @@ ammo = NodePath("../../Player/Ammo")
 [node name="ComboBar" parent="HUD" unique_id=730973952 instance=ExtResource("8_combobar")]
 
 [node name="SnowFeverConfetti" parent="HUD" unique_id=1415515108 instance=ExtResource("9_confetti")]
+offset_left = -21.0
+offset_top = -243.0
+offset_right = -21.0
+offset_bottom = -243.0
 
 [node name="LevelClearScreen" parent="HUD" unique_id=1112207174 instance=ExtResource("10_clear")]
 
@@ -202,6 +203,53 @@ position = Vector2(2200, -40)
 
 [node name="Fighter10" parent="." unique_id=903302325 instance=ExtResource("16_fighter")]
 position = Vector2(2330, 20)
+
+[node name="Props" type="Node2D" parent="." unique_id=2092290732]
+
+[node name="Tree1" parent="Props" unique_id=922185317 instance=ExtResource("92_prop")]
+position = Vector2(70, -45)
+
+[node name="TreeDecorated1" parent="Props" unique_id=910128571 instance=ExtResource("92_prop")]
+position = Vector2(200, -48)
+data = ExtResource("93_treedeco")
+
+[node name="Tree2" parent="Props" unique_id=1336583172 instance=ExtResource("92_prop")]
+position = Vector2(350, -52)
+
+[node name="Bush1" parent="Props" unique_id=802924585 instance=ExtResource("92_prop")]
+position = Vector2(130, -40)
+data = ExtResource("93_bush")
+
+[node name="Bush2" parent="Props" unique_id=591145525 instance=ExtResource("92_prop")]
+position = Vector2(425, -36)
+data = ExtResource("93_bush")
+
+[node name="Bush3" parent="Props" unique_id=1073408835 instance=ExtResource("92_prop")]
+position = Vector2(45, 88)
+data = ExtResource("93_bush")
+
+[node name="Bush4" parent="Props" unique_id=342331494 instance=ExtResource("92_prop")]
+position = Vector2(255, 90)
+data = ExtResource("93_bush")
+
+[node name="Bench1" parent="Props" unique_id=1382608800 instance=ExtResource("92_prop")]
+position = Vector2(160, 86)
+data = ExtResource("93_bench")
+
+[node name="Bench2" parent="Props" unique_id=682769843 instance=ExtResource("92_prop")]
+position = Vector2(385, 88)
+data = ExtResource("93_bench")
+
+[node name="Stump1" parent="Props" unique_id=434500177 instance=ExtResource("92_prop")]
+position = Vector2(305, 80)
+data = ExtResource("93_stump")
+
+[node name="Tree3" parent="Props" unique_id=1495832008 instance=ExtResource("92_prop")]
+position = Vector2(455, 90)
+
+[node name="Tree4" parent="Props" unique_id=1637789702 instance=ExtResource("92_prop")]
+position = Vector2(20, 92)
+data = ExtResource("93_treedeco")
 
 [node name="AimCursor" type="Node" parent="." unique_id=1320693097]
 script = ExtResource("90_aimcursor")
