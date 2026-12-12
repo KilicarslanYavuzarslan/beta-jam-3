@@ -1,6 +1,6 @@
 class_name CardChoiceScreen
 extends Control
-## Appears when the last police fighter is down. The game pauses, the cards
+## Appears a moment after the last police fighter is down. The game pauses, the cards
 ## deal in from below into a fan, the player picks one, the chosen card flies
 ## to the middle while the others drop away, then its buff is announced
 ## through Events and the game continues. Runs while paused (process mode).
@@ -28,6 +28,7 @@ var _offer: Array[CardData] = []
 @onready var _dim: ColorRect = $Dim
 @onready var _title: Label = $Title
 @onready var _card_row: Control = $Cards
+@onready var _open_delay: Timer = $OpenDelay
 @onready var _close_delay: Timer = $CloseDelay
 
 
@@ -39,6 +40,11 @@ func _on_events_police_cleared(_group: Node) -> void:
 	_offer = cards.filter(func(card: CardData) -> bool: return not _picked.has(card))
 	if _offer.is_empty():
 		return
+	# Let the last hit play out (camera shake, effects) before the game pauses.
+	_open_delay.start()
+
+
+func _on_open_delay_timeout() -> void:
 	get_tree().paused = true
 	modulate.a = 1.0
 	show()
