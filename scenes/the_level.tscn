@@ -444,7 +444,7 @@ position = Vector2(2830, 10)
 
 [node name="LevelEnding" type="Node" parent="." unique_id=741964158]
 script = ExtResource("34_ending")
-ending_scene = "res://scenes/story/Ending.tscn"
+ending_scene = "res://scenes/ending/Ending.tscn"
 delay = 3.0
 
 [node name="Timer" type="Timer" parent="LevelEnding" unique_id=1932068928]
