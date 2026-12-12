@@ -15,6 +15,9 @@ signal charge_ratio_changed(ratio: float)
 @export var tap_stats: SnowballStats
 @export var charged_stats: SnowballStats
 
+## Card buff: multiplies the flight speed of every thrown snowball.
+var ball_speed_buff: float = 1.0
+
 var _holding: bool = false
 var _charging: bool = false
 var _held_time: float = 0.0
@@ -81,4 +84,5 @@ func _throw(stats: SnowballStats) -> void:
 	# Not a child of the Player, or it would move along with the Player.
 	get_tree().current_scene.add_child(snowball)
 	snowball.launch(origin, aim.direction, clampf(cursor_distance, stats.min_range, stats.max_range), stats)
+	snowball.boost_speed(ball_speed_buff)
 	_cooldown.start(stats.throw_cooldown)

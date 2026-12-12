@@ -11,6 +11,9 @@
 [ext_resource type="Script" path="res://scripts/components/character_animator.gd" id="21_anim"]
 [ext_resource type="Texture2D" path="res://resources/animations/NpcDeadLeft.tres" id="22_dead"]
 [ext_resource type="Texture2D" path="res://resources/animations/NpcDeadRight.tres" id="23_dead_right"]
+[ext_resource type="Script" path="res://scripts/resources/npc_look.gd" id="26_looktype"]
+[ext_resource type="Resource" path="res://resources/looks/ManLook.tres" id="24_man"]
+[ext_resource type="Resource" path="res://resources/looks/WomanLook.tres" id="25_woman"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(12, 6)
@@ -116,6 +119,7 @@ body = NodePath("..")
 dead_sprite = NodePath("../SnowAngelMark/DeadSprite")
 hurtbox = NodePath("../Hurtbox")
 dead_texture_facing_right = ExtResource("22_dead")
+looks = Array[ExtResource("26_looktype")]([ExtResource("24_man"), ExtResource("25_woman")])
 dead_texture_facing_left = ExtResource("23_dead_right")
 
 [node name="UpdateTimer" type="Timer" parent="CharacterAnimator"]

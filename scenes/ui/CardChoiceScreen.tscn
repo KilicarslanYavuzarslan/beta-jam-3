@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/card_choice_screen.gd" id="1_screen"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CardView.tscn" id="2_view"]
+[ext_resource type="Resource" path="res://resources/cards/AmmoCard.tres" id="3_ammo"]
+[ext_resource type="Resource" path="res://resources/cards/MoveSpeedCard.tres" id="4_move"]
+[ext_resource type="Resource" path="res://resources/cards/BallSpeedCard.tres" id="5_ball"]
+
+[node name="CardChoiceScreen" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_screen")
+cards = Array[Resource]([ExtResource("3_ammo"), ExtResource("4_move"), ExtResource("5_ball")])
+card_view_scene = ExtResource("2_view")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.04, 0.1, 0.8)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 70.0
+offset_right = 400.0
+offset_bottom = 140.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 56
+text = "CHOOSE A CARD"
+horizontal_alignment = 1
+
+[node name="Cards" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CloseDelay" type="Timer" parent="."]
+wait_time = 0.9
+one_shot = true
+
+[connection signal="timeout" from="CloseDelay" to="." method="_on_close_delay_timeout"]

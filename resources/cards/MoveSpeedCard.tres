@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/card_data.gd" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://b0oflf4k6hvf0" path="res://Art/new1/cards-20261212T124722Z-1-001/cards/harekethızıkartı.png" id="2_pic"]
+
+[resource]
+script = ExtResource("1_card")
+picture = ExtResource("2_pic")
+buff = 1
+amount = 0.25

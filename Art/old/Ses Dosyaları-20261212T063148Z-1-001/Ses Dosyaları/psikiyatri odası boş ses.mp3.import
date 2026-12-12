@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bvuffliw31y0h"
+path="res://.godot/imported/psikiyatri odası boş ses.mp3-1c77fa1e3779fda6f92a962652854022.mp3str"
+
+[deps]
+
+source_file="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/psikiyatri odası boş ses.mp3"
+dest_files=["res://.godot/imported/psikiyatri odası boş ses.mp3-1c77fa1e3779fda6f92a962652854022.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

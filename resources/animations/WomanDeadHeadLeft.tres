@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" uid="uid://ckrsftlo856rg" path="res://Art/new1/character/npc kadın.png" id="1_tex"]
+
+[resource]
+atlas = ExtResource("1_tex")
+region = Rect2(0, 71, 31, 15)
+margin = Rect2(0, 17, 1, 17)

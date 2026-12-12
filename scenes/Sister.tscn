@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/targets/sister.gd" id="1_sister"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Texture2D" path="res://resources/sister/SisterAlive.tres" id="3_alive"]
+[ext_resource type="Texture2D" path="res://resources/sister/SisterDead.tres" id="4_dead"]
+
+[ext_resource type="AudioStream" uid="uid://kyp2xqggku43" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/silah sesi.mp3" id="5_gun"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(18, 30)
+
+[node name="Sister" type="Node2D"]
+script = ExtResource("1_sister")
+alive_texture = ExtResource("3_alive")
+dead_texture = ExtResource("4_dead")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+centered = false
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+visible = false
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="GunShot" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_gun")
+
+[connection signal="hit_taken" from="Hurtbox" to="." method="_on_hurtbox_hit_taken"]

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ckvpu8c3i5lix"]
 
+[ext_resource type="Texture2D" uid="uid://krnqvmgwqstn" path="res://Art/new1/character/silah tutan mc.png" id="50_pose"]
 [ext_resource type="Script" uid="uid://bsble1a3efrj7" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="Resource" path="res://resources/stats/PlayerStats.tres" id="2_stats"]
 [ext_resource type="Script" uid="uid://biuucmb3h0ses" path="res://scripts/player/player_aim.gd" id="3_aim"]
@@ -21,16 +22,16 @@
 [ext_resource type="Resource" path="res://resources/stats/PlayerHealthStats.tres" id="19_healthstats"]
 [ext_resource type="SpriteFrames" uid="uid://co8766r7mfbqc" path="res://resources/animations/McFrames.tres" id="20_frames"]
 [ext_resource type="Script" uid="uid://cv572hkk0x5yy" path="res://scripts/components/character_animator.gd" id="21_anim"]
-[ext_resource type="Texture2D" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/kar topu.png" id="40_ball"]
 [ext_resource type="Script" uid="uid://d0mmd6dyfo16i" path="res://scripts/player/player_sfx.gd" id="30_sfx"]
-[ext_resource type="AudioStream" uid="uid://dkhtcmwqpd85c" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/küçük kar topu atış.wav" id="31_snd"]
-[ext_resource type="AudioStream" uid="uid://coh2dr07yfe2f" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/büyük kar topu atış.wav" id="32_snd"]
-[ext_resource type="AudioStream" uid="uid://dpewhlbdelhq5" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/boş şarjör.wav" id="33_snd"]
-[ext_resource type="AudioStream" uid="uid://bb6e4athve1k0" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/reloading sesi.wav" id="34_snd"]
-[ext_resource type="AudioStream" uid="uid://bqjogmt5xqnjk" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/buzda kayma sesi.wav" id="35_snd"]
-[ext_resource type="AudioStream" uid="uid://0bvw4r8sdykv" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/alternatif kar topu sesi.wav" id="36_snd"]
-[ext_resource type="AudioStream" uid="uid://c2unqoewl1nnq" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/ıyy sesi.mp3" id="37_snd"]
-[ext_resource type="AudioStream" uid="uid://d0h4txlgvffoh" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/combo aktif sesi.wav" id="38_snd"]
+[ext_resource type="AudioStream" uid="uid://dkhtcmwqpd85c" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/küçük kar topu atış.wav" id="31_snd"]
+[ext_resource type="AudioStream" uid="uid://coh2dr07yfe2f" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/büyük kar topu atış.wav" id="32_snd"]
+[ext_resource type="AudioStream" uid="uid://dpewhlbdelhq5" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/boş şarjör.wav" id="33_snd"]
+[ext_resource type="AudioStream" uid="uid://bb6e4athve1k0" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/reloading sesi.wav" id="34_snd"]
+[ext_resource type="AudioStream" uid="uid://bqjogmt5xqnjk" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/buzda kayma sesi.wav" id="35_snd"]
+[ext_resource type="AudioStream" uid="uid://0bvw4r8sdykv" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/alternatif kar topu sesi.wav" id="36_snd"]
+[ext_resource type="AudioStream" uid="uid://c2unqoewl1nnq" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/ıyy sesi.mp3" id="37_snd"]
+[ext_resource type="AudioStream" uid="uid://d0h4txlgvffoh" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/combo aktif sesi.wav" id="38_snd"]
+[ext_resource type="Texture2D" uid="uid://ch86ok4kh83jo" path="res://Art/old/UI Design-20261212T063152Z-1-001/UI Design/kar topu.png" id="40_ball"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(12, 6)
@@ -43,6 +44,13 @@ collision_mask = 160
 motion_mode = 1
 script = ExtResource("1_player")
 stats = ExtResource("2_stats")
+
+[node name="EndPose" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+texture = ExtResource("50_pose")
+centered = false
+offset = Vector2(-13, -33)
 
 [node name="Body" type="ColorRect" parent="." unique_id=1153923675]
 offset_left = -8.0

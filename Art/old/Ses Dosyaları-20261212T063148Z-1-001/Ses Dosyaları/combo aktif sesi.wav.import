@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d0h4txlgvffoh"
+path="res://.godot/imported/combo aktif sesi.wav-94864d129921e3748d7120af30e60270.sample"
+
+[deps]
+
+source_file="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/combo aktif sesi.wav"
+dest_files=["res://.godot/imported/combo aktif sesi.wav-94864d129921e3748d7120af30e60270.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -9,17 +9,21 @@ signal reload_started(duration: float)
 signal reload_finished
 ## A throw was refused: tray empty, not enough ammo, or mid-reload.
 signal throw_denied
+## The tray got more slots (a card buff).
+signal capacity_changed(extra_slots: int)
 
 @export var stats: AmmoStats
 
 var current: int
+var max_ammo: int
 
 @onready var _reload_timer: Timer = $ReloadTimer
 
 
 func _ready() -> void:
-	current = stats.max_ammo
-	ammo_changed.emit(current, stats.max_ammo)
+	max_ammo = stats.max_ammo
+	current = max_ammo
+	ammo_changed.emit(current, max_ammo)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -44,18 +48,26 @@ func try_consume(amount: int) -> bool:
 		throw_denied.emit()
 		return false
 	current -= amount
-	ammo_changed.emit(current, stats.max_ammo)
+	ammo_changed.emit(current, max_ammo)
 	return true
 
 
 func start_reload() -> void:
-	if current == stats.max_ammo or not _reload_timer.is_stopped():
+	if current == max_ammo or not _reload_timer.is_stopped():
 		return
 	_reload_timer.start(stats.reload_time)
 	reload_started.emit(stats.reload_time)
 
 
 func _on_reload_timer_timeout() -> void:
-	current = stats.max_ammo
-	ammo_changed.emit(current, stats.max_ammo)
+	current = max_ammo
+	ammo_changed.emit(current, max_ammo)
 	reload_finished.emit()
+
+
+## Card buff: a bigger tray, filled with the new slots right away.
+func add_slots(extra_slots: int) -> void:
+	max_ammo += extra_slots
+	current += extra_slots
+	capacity_changed.emit(extra_slots)
+	ammo_changed.emit(current, max_ammo)
