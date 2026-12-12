@@ -21,4 +21,4 @@ extends Resource
 @export var dash_distance: float = 80.0
 @export var dash_speed: float = 520.0
 ## Seconds from the start of a dash until the next one is allowed.
-@export var dash_cooldown: float = 0.7
+@export var dash_cooldown: float = 3.0
