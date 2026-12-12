@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/OffscreenSleeper.tscn" id="9_sleeper"]
 [ext_resource type="SpriteFrames" path="res://resources/animations/NpcFrames.tres" id="20_frames"]
 [ext_resource type="Script" path="res://scripts/components/character_animator.gd" id="21_anim"]
-[ext_resource type="Texture2D" path="res://resources/animations/NpcDeadTexture.tres" id="22_dead"]
+[ext_resource type="Texture2D" path="res://resources/animations/NpcDeadLeft.tres" id="22_dead"]
+[ext_resource type="Texture2D" path="res://resources/animations/NpcDeadRight.tres" id="23_dead_right"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(12, 6)
@@ -32,6 +33,7 @@ stats = ExtResource("2_stats")
 feel = ExtResource("3_feel")
 
 [node name="FootShape" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_feet")
 
@@ -73,6 +75,7 @@ script = ExtResource("4_hurtbox")
 reports_hits = true
 
 [node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+visible = false
 position = Vector2(0, -16)
 shape = SubResource("RectangleShape2D_hurt")
 
@@ -89,6 +92,7 @@ collision_mask = 1
 monitorable = false
 
 [node name="Shape" type="CollisionShape2D" parent="SightArea"]
+visible = false
 shape = SubResource("CircleShape2D_sight")
 
 [node name="SafeArea" type="Area2D" parent="."]
@@ -97,16 +101,21 @@ collision_mask = 1
 monitorable = false
 
 [node name="Shape" type="CollisionShape2D" parent="SafeArea"]
+visible = false
 shape = SubResource("CircleShape2D_safe")
 
 [node name="OffscreenSleeper" parent="." node_paths=PackedStringArray("target") instance=ExtResource("9_sleeper")]
 rect = Rect2(-96, -96, 192, 160)
 target = NodePath("..")
 
-[node name="CharacterAnimator" type="Node" parent="." node_paths=PackedStringArray("sprite", "body")]
+[node name="CharacterAnimator" type="Node" parent="." node_paths=PackedStringArray("sprite", "body", "dead_sprite", "hurtbox")]
 script = ExtResource("21_anim")
 sprite = NodePath("../Body/Sprite")
 body = NodePath("..")
+dead_sprite = NodePath("../SnowAngelMark/DeadSprite")
+hurtbox = NodePath("../Hurtbox")
+dead_texture_left = ExtResource("22_dead")
+dead_texture_right = ExtResource("23_dead_right")
 
 [node name="UpdateTimer" type="Timer" parent="CharacterAnimator"]
 wait_time = 0.05

@@ -33,6 +33,7 @@ var _windup_tween: Tween
 @onready var _cooldown_timer: Timer = $CooldownTimer
 @onready var _windup_ball: ColorRect = $WindupBall
 @onready var _throw_sound: AudioStreamPlayer2D = $ThrowSound
+@onready var _animator: CharacterAnimator = $CharacterAnimator
 @onready var _agent: NavigationAgent2D = $NavigationAgent2D
 @onready var _foot_shape: CollisionShape2D = $FootShape
 @onready var _sight_shape: CollisionShape2D = $SightArea/Shape
@@ -110,6 +111,7 @@ func _enter_chase() -> void:
 ## state timer ends (see _on_state_timer_timeout).
 func _enter_attack() -> void:
 	_state = State.ATTACK
+	_animator.face_toward(_target.global_position.x - global_position.x)
 	_path_timer.stop()
 	_state_timer.start(stats.windup_duration)
 	_windup_ball.show()
@@ -125,6 +127,7 @@ func _end_windup() -> void:
 
 
 func _throw() -> void:
+	_animator.face_toward(_target.global_position.x - global_position.x)
 	var origin := global_position + Vector2(0.0, -stats.throw_height)
 	var aim_point := _target.global_position + Vector2(0.0, -stats.throw_height)
 	var snowball: Snowball = snowball_scene.instantiate()

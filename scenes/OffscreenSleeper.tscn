@@ -5,6 +5,7 @@
 [node name="OffscreenSleeper" type="VisibleOnScreenNotifier2D"]
 process_mode = 3
 rect = Rect2(-96, -96, 192, 160)
+show_rect = false
 script = ExtResource("1_sleeper")
 
 [connection signal="screen_entered" from="." to="." method="_on_screen_entered"]

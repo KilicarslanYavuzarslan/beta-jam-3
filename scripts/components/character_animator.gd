@@ -8,6 +8,9 @@ extends Node
 ## `thrower`; the sprite frames then need charge_* and throw_* animations).
 
 const MOVING_SPEED := 5.0
+## After a hit the facing is kept for this many update ticks, so a knockback
+## slide does not turn the character around.
+const FACING_HOLD_TICKS := 8
 
 @export var sprite: AnimatedSprite2D
 @export var body: CharacterBody2D
@@ -16,14 +19,29 @@ const MOVING_SPEED := 5.0
 ## Only for the player: a drop in ammo means a snowball was thrown.
 @export var ammo: PlayerAmmo
 @export var thrower: PlayerThrower
+## Only for NPCs: a hit freezes the facing for a moment.
+@export var hurtbox: Hurtbox
+## Only for NPCs: the lying sprite and its two pictures (head on the left or
+## on the right). The one matching the way the character was looking is shown.
+@export var dead_sprite: Sprite2D
+@export var dead_texture_left: Texture2D
+@export var dead_texture_right: Texture2D
 
 var _facing_right: bool = true
 var _charging: bool = false
 var _throwing: bool = false
+## The throw that follows a charge continues from the held wind-up frame.
+var _released_from_charge: bool = false
 var _last_ammo: int = 0
+var _hold_ticks: int = 0
 
 
 func _ready() -> void:
+	if not aim:
+		# NPCs start looking a random way, so a crowd does not all face right.
+		_facing_right = randf() < 0.5
+	if hurtbox:
+		hurtbox.hit_taken.connect(_on_hurtbox_hit_taken)
 	if ammo:
 		# The ammo announced itself before this node was listening.
 		_last_ammo = ammo.current
@@ -36,6 +54,8 @@ func _on_update_timer_timeout() -> void:
 	var velocity := body.velocity
 	if aim:
 		_facing_right = aim.direction.x >= 0.0
+	elif _hold_ticks > 0:
+		_hold_ticks -= 1
 	elif absf(velocity.x) > MOVING_SPEED:
 		_facing_right = velocity.x > 0.0
 	if _throwing:
@@ -48,8 +68,17 @@ func _on_update_timer_timeout() -> void:
 	sprite.play(StringName(action + "_" + side))
 
 
+## Look toward a horizontal direction (used by fighters facing their target).
+func face_toward(horizontal_direction: float) -> void:
+	_facing_right = horizontal_direction > 0.0
+
+
 func _side() -> String:
 	return "right" if _facing_right else "left"
+
+
+func _on_hurtbox_hit_taken(_damage: int, _direction: Vector2) -> void:
+	_hold_ticks = FACING_HOLD_TICKS
 
 
 func _on_ammo_ammo_changed(current: int, _maximum: int) -> void:
@@ -58,10 +87,14 @@ func _on_ammo_ammo_changed(current: int, _maximum: int) -> void:
 	if spent > 0:
 		_throwing = true
 		sprite.play(&"throw_" + _side())
+		if _released_from_charge:
+			sprite.set_frame_and_progress(1, 0.0)
+		_released_from_charge = false
 
 
 func _on_thrower_charging_changed(is_charging: bool) -> void:
 	_charging = is_charging
+	_released_from_charge = not is_charging
 
 
 ## Connected to the sprite's animation_finished signal in the scene.
@@ -69,6 +102,8 @@ func _on_sprite_animation_finished() -> void:
 	_throwing = false
 
 
-## Stops animating for good (the character is down).
+## The character is down: stop animating and lie down the way it was looking.
+## Called the moment health runs out, before the hit can change the facing.
 func stop() -> void:
 	$UpdateTimer.stop()
+	dead_sprite.texture = dead_texture_right if _facing_right else dead_texture_left

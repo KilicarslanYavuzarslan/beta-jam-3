@@ -38,8 +38,8 @@ position = Vector2(0, -180)
 size = Vector2(2400, 80)
 
 [node name="BuildingsBottom" parent="." unique_id=864245282 instance=ExtResource("6_wall")]
-position = Vector2(0, 100)
-size = Vector2(2400, 80)
+position = Vector2(0, 116)
+size = Vector2(2400, 64)
 
 [node name="EndCapLeft" parent="." unique_id=1516735079 instance=ExtResource("6_wall")]
 position = Vector2(-16, -180)
@@ -62,6 +62,18 @@ visible = false
 position = Vector2(0, -100)
 collision_layer = 64
 size = Vector2(2400, 32)
+
+[node name="CivilianBarrierBottom" parent="." instance=ExtResource("6_wall")]
+visible = false
+position = Vector2(0, 100)
+collision_layer = 64
+size = Vector2(2400, 16)
+
+[node name="PlayerBarrierBottom" parent="." instance=ExtResource("6_wall")]
+visible = false
+position = Vector2(0, 100)
+collision_layer = 128
+size = Vector2(2400, 16)
 
 [node name="Player" parent="." unique_id=1473728377 instance=ExtResource("1_player")]
 position = Vector2(120, 0)
@@ -143,6 +155,7 @@ position = Vector2(2230, -50)
 position = Vector2(2320, 10)
 
 [node name="StreetNavigation" type="NavigationRegion2D" parent="." unique_id=1430724125]
+visible = false
 navigation_polygon = ExtResource("17_nav")
 
 [node name="Fighter1" parent="." unique_id=1841075891 instance=ExtResource("16_fighter")]
