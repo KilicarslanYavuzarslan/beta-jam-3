@@ -6,3 +6,4 @@
 [resource]
 script = ExtResource("1_card")
 picture = ExtResource("2_pic")
+amount = 4.0
