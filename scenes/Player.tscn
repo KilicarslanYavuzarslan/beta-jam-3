@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ckvpu8c3i5lix"]
 
+[ext_resource type="Texture2D" uid="uid://krnqvmgwqstn" path="res://Art/new1/character/silah tutan mc.png" id="50_pose"]
 [ext_resource type="Script" uid="uid://bsble1a3efrj7" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="Resource" path="res://resources/stats/PlayerStats.tres" id="2_stats"]
 [ext_resource type="Script" uid="uid://biuucmb3h0ses" path="res://scripts/player/player_aim.gd" id="3_aim"]
@@ -43,6 +44,13 @@ collision_mask = 160
 motion_mode = 1
 script = ExtResource("1_player")
 stats = ExtResource("2_stats")
+
+[node name="EndPose" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+texture = ExtResource("50_pose")
+centered = false
+offset = Vector2(-13, -33)
 
 [node name="Body" type="ColorRect" parent="." unique_id=1153923675]
 offset_left = -8.0

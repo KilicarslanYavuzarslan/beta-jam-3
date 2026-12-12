@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://rtq3qqgt0x3j" path="res://Art/new1/buildings/polisli bina.png" id="32_police"]
 [ext_resource type="PackedScene" path="res://scenes/Sister.tscn" id="33_sister"]
 [ext_resource type="Script" uid="uid://v2oymsc3om87" path="res://scripts/systems/level_ending.gd" id="34_ending"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CardChoiceScreen.tscn" id="40_cards"]
+[ext_resource type="Script" uid="uid://c1bv0em1bddea" path="res://scripts/systems/police_progress.gd" id="41_police"]
 [ext_resource type="Script" uid="uid://dxw6wgjm3r4ks" path="res://scripts/ui/aim_cursor.gd" id="90_aimcursor"]
 [ext_resource type="Texture2D" uid="uid://haeomodrssp0" path="res://resources/ui/aim_dot.png" id="91_aimdot"]
 [ext_resource type="PackedScene" path="res://scenes/Prop.tscn" id="92_prop"]
@@ -29,9 +31,6 @@
 [ext_resource type="Resource" path="res://resources/props/BushProp.tres" id="93_bush"]
 [ext_resource type="Resource" path="res://resources/props/StumpProp.tres" id="93_stump"]
 [ext_resource type="Resource" path="res://resources/props/TreeDecoratedProp.tres" id="93_treedeco"]
-
-[ext_resource type="PackedScene" path="res://scenes/ui/CardChoiceScreen.tscn" id="40_cards"]
-[ext_resource type="Script" path="res://scripts/systems/police_progress.gd" id="41_police"]
 
 [node name="TheLevel" type="Node2D" unique_id=548905371]
 texture_filter = 1
@@ -96,12 +95,12 @@ z_index = -10
 position = Vector2(2157, -35)
 texture = ExtResource("32_police")
 
-[node name="Road5" type="Sprite2D" parent="Street"]
+[node name="Road5" type="Sprite2D" parent="Street" unique_id=760614589]
 z_index = -20
 position = Vector2(2637, -35)
 texture = ExtResource("30_map")
 
-[node name="Buildings5" type="Sprite2D" parent="Street"]
+[node name="Buildings5" type="Sprite2D" parent="Street" unique_id=1203233359]
 z_index = -10
 position = Vector2(2637, -35)
 texture = ExtResource("4_uyjlw")
@@ -147,7 +146,7 @@ position = Vector2(0, 100)
 collision_layer = 128
 size = Vector2(2880, 16)
 
-[node name="PlayerBarrierTop" parent="." instance=ExtResource("6_wall")]
+[node name="PlayerBarrierTop" parent="." unique_id=619563314 instance=ExtResource("6_wall")]
 visible = false
 position = Vector2(0, -104)
 collision_layer = 128
@@ -175,7 +174,7 @@ offset_bottom = -243.0
 
 [node name="HealthDisplay" parent="HUD" unique_id=1669261489 instance=ExtResource("18_health")]
 
-[node name="CardChoiceScreen" parent="HUD" instance=ExtResource("40_cards")]
+[node name="CardChoiceScreen" parent="HUD" unique_id=1073171777 instance=ExtResource("40_cards")]
 
 [node name="DeathScreen" parent="HUD" unique_id=687798612 instance=ExtResource("19_death")]
 
@@ -186,18 +185,14 @@ script = ExtResource("13_feel")
 feel = ExtResource("14_feelres")
 camera = NodePath("../GameCamera")
 
-[node name="PoliceProgress" type="Node" parent="." node_paths=PackedStringArray("police")]
-police = NodePath("../Police")
+[node name="PoliceProgress" type="Node" parent="." unique_id=910038529 node_paths=PackedStringArray("police")]
 script = ExtResource("41_police")
+police = NodePath("../Police")
 
 [node name="LevelProgress" type="Node" parent="." unique_id=1145195221]
 script = ExtResource("15_progress")
 
-[node name="Civilians" type="Node2D" parent="."]
-
-[node name="Police" type="Node2D" parent="."]
-
-[node name="Police2" type="Node2D" parent="."]
+[node name="Civilians" type="Node2D" parent="." unique_id=170860527]
 
 [node name="Civilian1" parent="Civilians" unique_id=292890180 instance=ExtResource("11_civilian")]
 position = Vector2(300, -40)
@@ -244,9 +239,16 @@ position = Vector2(2230, -50)
 [node name="Civilian15" parent="Civilians" unique_id=1612840861 instance=ExtResource("11_civilian")]
 position = Vector2(2320, 10)
 
-[node name="StreetNavigation" type="NavigationRegion2D" parent="." unique_id=1430724125]
-visible = false
-navigation_polygon = ExtResource("17_nav")
+[node name="Civilian16" parent="Civilians" unique_id=2014451148 instance=ExtResource("11_civilian")]
+position = Vector2(2450, -35)
+
+[node name="Civilian17" parent="Civilians" unique_id=1501524203 instance=ExtResource("11_civilian")]
+position = Vector2(2580, 40)
+
+[node name="Civilian18" parent="Civilians" unique_id=1589467264 instance=ExtResource("11_civilian")]
+position = Vector2(2700, -10)
+
+[node name="Police" type="Node2D" parent="." unique_id=1280032200]
 
 [node name="Fighter1" parent="Police" unique_id=1841075891 instance=ExtResource("16_fighter")]
 position = Vector2(1000, -40)
@@ -263,29 +265,26 @@ position = Vector2(1140, 30)
 [node name="Fighter5" parent="Police" unique_id=1258669768 instance=ExtResource("16_fighter")]
 position = Vector2(1180, -20)
 
-[node name="Civilian16" parent="Civilians" instance=ExtResource("11_civilian")]
-position = Vector2(2450, -35)
+[node name="Police2" type="Node2D" parent="." unique_id=1778082231]
 
-[node name="Civilian17" parent="Civilians" instance=ExtResource("11_civilian")]
-position = Vector2(2580, 40)
-
-[node name="Civilian18" parent="Civilians" instance=ExtResource("11_civilian")]
-position = Vector2(2700, -10)
-
-[node name="Fighter6" parent="Police2" instance=ExtResource("16_fighter")]
+[node name="Fighter6" parent="Police2" unique_id=114234653 instance=ExtResource("16_fighter")]
 position = Vector2(2040, -40)
 
-[node name="Fighter7" parent="Police2" instance=ExtResource("16_fighter")]
+[node name="Fighter7" parent="Police2" unique_id=1898929716 instance=ExtResource("16_fighter")]
 position = Vector2(2090, 10)
 
-[node name="Fighter8" parent="Police2" instance=ExtResource("16_fighter")]
+[node name="Fighter8" parent="Police2" unique_id=195725161 instance=ExtResource("16_fighter")]
 position = Vector2(2140, -52)
 
-[node name="Fighter9" parent="Police2" instance=ExtResource("16_fighter")]
+[node name="Fighter9" parent="Police2" unique_id=524654403 instance=ExtResource("16_fighter")]
 position = Vector2(2180, 30)
 
-[node name="Fighter10" parent="Police2" instance=ExtResource("16_fighter")]
+[node name="Fighter10" parent="Police2" unique_id=670314119 instance=ExtResource("16_fighter")]
 position = Vector2(2220, -20)
+
+[node name="StreetNavigation" type="NavigationRegion2D" parent="." unique_id=1430724125]
+visible = false
+navigation_polygon = ExtResource("17_nav")
 
 [node name="Props" type="Node2D" parent="." unique_id=59632953]
 
@@ -405,50 +404,51 @@ data = ExtResource("93_bush")
 position = Vector2(2132, 89)
 data = ExtResource("93_bench")
 
+[node name="NTree1" parent="Props" unique_id=461136343 instance=ExtResource("92_prop")]
+position = Vector2(2270, -48)
+data = ExtResource("93_treedeco")
+
+[node name="NBush1" parent="Props" unique_id=1737812132 instance=ExtResource("92_prop")]
+position = Vector2(2267, -47)
+data = ExtResource("93_bush")
+
+[node name="NTree2" parent="Props" unique_id=277177554 instance=ExtResource("92_prop")]
+position = Vector2(2487, -52)
+data = ExtResource("93_treedeco")
+
+[node name="NBush2" parent="Props" unique_id=1858362363 instance=ExtResource("92_prop")]
+position = Vector2(2484, -51)
+data = ExtResource("93_bush")
+
+[node name="NTree3" parent="Props" unique_id=1915046211 instance=ExtResource("92_prop")]
+position = Vector2(2668, -52)
+
+[node name="NBush3" parent="Props" unique_id=1710134922 instance=ExtResource("92_prop")]
+position = Vector2(2665, -51)
+data = ExtResource("93_bush")
+
+[node name="NBBush1" parent="Props" unique_id=1771593877 instance=ExtResource("92_prop")]
+position = Vector2(2260, 89)
+data = ExtResource("93_bush")
+
+[node name="NBBush2" parent="Props" unique_id=1142457549 instance=ExtResource("92_prop")]
+position = Vector2(2441, 90)
+data = ExtResource("93_bush")
+
+[node name="NBench3" parent="Props" unique_id=248728423 instance=ExtResource("92_prop")]
+position = Vector2(2664, 87)
+data = ExtResource("93_bench")
+
 [node name="Sister" parent="." unique_id=133116694 instance=ExtResource("33_sister")]
 position = Vector2(2830, 10)
 
 [node name="LevelEnding" type="Node" parent="." unique_id=741964158]
 script = ExtResource("34_ending")
 ending_scene = "res://scenes/story/Ending.tscn"
+delay = 3.0
 
 [node name="Timer" type="Timer" parent="LevelEnding" unique_id=1932068928]
 one_shot = true
-
-[node name="NTree1" parent="Props" instance=ExtResource("92_prop")]
-position = Vector2(2270, -48)
-data = ExtResource("93_treedeco")
-
-[node name="NBush1" parent="Props" instance=ExtResource("92_prop")]
-position = Vector2(2267, -47)
-data = ExtResource("93_bush")
-
-[node name="NTree2" parent="Props" instance=ExtResource("92_prop")]
-position = Vector2(2487, -52)
-data = ExtResource("93_treedeco")
-
-[node name="NBush2" parent="Props" instance=ExtResource("92_prop")]
-position = Vector2(2484, -51)
-data = ExtResource("93_bush")
-
-[node name="NTree3" parent="Props" instance=ExtResource("92_prop")]
-position = Vector2(2668, -52)
-
-[node name="NBush3" parent="Props" instance=ExtResource("92_prop")]
-position = Vector2(2665, -51)
-data = ExtResource("93_bush")
-
-[node name="NBBush1" parent="Props" instance=ExtResource("92_prop")]
-position = Vector2(2260, 89)
-data = ExtResource("93_bush")
-
-[node name="NBBush2" parent="Props" instance=ExtResource("92_prop")]
-position = Vector2(2441, 90)
-data = ExtResource("93_bush")
-
-[node name="NBench3" parent="Props" instance=ExtResource("92_prop")]
-position = Vector2(2664, 87)
-data = ExtResource("93_bench")
 
 [node name="AimCursor" type="Node" parent="." unique_id=1320693097]
 script = ExtResource("90_aimcursor")

@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" path="res://resources/sister/SisterAlive.tres" id="3_alive"]
 [ext_resource type="Texture2D" path="res://resources/sister/SisterDead.tres" id="4_dead"]
 
+[ext_resource type="AudioStream" uid="uid://kyp2xqggku43" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/silah sesi.mp3" id="5_gun"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
 size = Vector2(18, 30)
 
@@ -27,5 +29,8 @@ script = ExtResource("2_hurtbox")
 visible = false
 position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_hurt")
+
+[node name="GunShot" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_gun")
 
 [connection signal="hit_taken" from="Hurtbox" to="." method="_on_hurtbox_hit_taken"]

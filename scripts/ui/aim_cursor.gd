@@ -12,6 +12,7 @@ extends Node
 func _ready() -> void:
 	Events.player_died.connect(_use_arrow)
 	Events.level_cleared.connect(_use_arrow)
+	Events.sister_killed.connect(_use_arrow)
 	Input.set_custom_mouse_cursor(dot_texture, Input.CURSOR_ARROW, hotspot)
 
 

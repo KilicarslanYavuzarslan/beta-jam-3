@@ -15,6 +15,9 @@ var move_speed_buff: float = 1.0
 @onready var _thrower: PlayerThrower = $Thrower
 @onready var _dash: PlayerDash = $Dash
 @onready var _ammo: PlayerAmmo = $Ammo
+@onready var _body: Control = $Body
+@onready var _end_pose: Sprite2D = $EndPose
+@onready var _charge_indicator: Node2D = $ChargeIndicator
 
 
 func _ready() -> void:
@@ -22,6 +25,7 @@ func _ready() -> void:
 	_dash.dash_finished.connect(_on_dash_dash_finished)
 	Events.snow_fever_changed.connect(_on_snow_fever_changed)
 	Events.card_picked.connect(_on_events_card_picked)
+	Events.sister_killed.connect(_on_events_sister_killed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -74,3 +78,12 @@ func _on_events_card_picked(card: CardData) -> void:
 			move_speed_buff += card.amount
 		CardData.Buff.BALL_SPEED:
 			_thrower.ball_speed_buff += card.amount
+
+
+## The game is over: swap to the gun-holding picture and freeze completely
+## (no input, no motion, no animation) while the ending waits.
+func _on_events_sister_killed() -> void:
+	_body.hide()
+	_charge_indicator.hide()
+	_end_pose.show()
+	process_mode = Node.PROCESS_MODE_DISABLED

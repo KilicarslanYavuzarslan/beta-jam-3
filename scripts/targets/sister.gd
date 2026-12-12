@@ -11,6 +11,7 @@ signal killed
 
 @onready var _sprite: Sprite2D = $Sprite
 @onready var _hurtbox: Hurtbox = $Hurtbox
+@onready var _gun_shot: AudioStreamPlayer = $GunShot
 
 
 func _ready() -> void:
@@ -21,6 +22,8 @@ func _on_hurtbox_hit_taken(_damage: int, _direction: Vector2) -> void:
 	# Only the first hit counts.
 	_hurtbox.set_deferred("collision_layer", 0)
 	_show(dead_texture)
+	# The fatal snowball comes with one gunshot, only here at the very end.
+	_gun_shot.play()
 	killed.emit()
 	Events.sister_killed.emit()
 
