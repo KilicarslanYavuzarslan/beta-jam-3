@@ -31,7 +31,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
-game_scene = "res://scenes/intro/Intro.tscn"
+game_scene = "res://scenes/intro/snowball_splash.tscn"
 
 [node name="Background" type="ColorRect" parent="." unique_id=82887925]
 layout_mode = 1
