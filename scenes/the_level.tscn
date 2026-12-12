@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://whyshdxh7shq"]
 
-[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://ckvpu8c3i5lix" path="res://scenes/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/DebugGrid.tscn" id="2_grid"]
 [ext_resource type="PackedScene" path="res://scenes/GameCamera.tscn" id="3_cam"]
 [ext_resource type="PackedScene" path="res://scenes/ui/AmmoTray.tscn" id="4_tray"]
@@ -17,10 +17,11 @@
 [ext_resource type="PackedScene" path="res://scenes/Fighter.tscn" id="16_fighter"]
 [ext_resource type="NavigationPolygon" path="res://resources/navigation/StreetNavigation.tres" id="17_nav"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HealthDisplay.tscn" id="18_health"]
-[ext_resource type="Script" path="res://scripts/ui/aim_cursor.gd" id="90_aimcursor"]
-[ext_resource type="Texture2D" path="res://resources/ui/aim_dot.png" id="91_aimdot"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DeathScreen.tscn" id="19_death"]
 [ext_resource type="Texture2D" uid="uid://xc6wrs8dndx8" path="res://Art/Çevre Design-20261212T063133Z-1-001/Çevre Design/binalar.png" id="19_mpy61"]
+[ext_resource type="Texture2D" uid="uid://c3r7o1tkyrxtn" path="res://Art/Çevre Design-20261212T063133Z-1-001/Çevre Design/map boş.png" id="22_l0l8c"]
+[ext_resource type="Script" uid="uid://dxw6wgjm3r4ks" path="res://scripts/ui/aim_cursor.gd" id="90_aimcursor"]
+[ext_resource type="Texture2D" uid="uid://haeomodrssp0" path="res://resources/ui/aim_dot.png" id="91_aimdot"]
 
 [node name="TheLevel" type="Node2D" unique_id=548905371]
 texture_filter = 1
@@ -32,22 +33,34 @@ offset_bottom = 100.0
 mouse_filter = 2
 color = Color(0.32, 0.32, 0.36, 1)
 
+[node name="MapBoş" type="Sprite2D" parent="." unique_id=344164955]
+position = Vector2(237, -35)
+texture = ExtResource("22_l0l8c")
+
+[node name="Binalar" type="Sprite2D" parent="." unique_id=484104745]
+position = Vector2(239, -55)
+texture = ExtResource("19_mpy61")
+
 [node name="DebugGrid" parent="." unique_id=750460620 instance=ExtResource("2_grid")]
 half_extent = 2432
 
 [node name="BuildingsTop" parent="." unique_id=995412406 instance=ExtResource("6_wall")]
+visible = false
 position = Vector2(0, -180)
 size = Vector2(2400, 80)
 
 [node name="BuildingsBottom" parent="." unique_id=864245282 instance=ExtResource("6_wall")]
+visible = false
 position = Vector2(0, 116)
 size = Vector2(2400, 64)
 
 [node name="EndCapLeft" parent="." unique_id=1516735079 instance=ExtResource("6_wall")]
+visible = false
 position = Vector2(-16, -180)
 size = Vector2(16, 360)
 
 [node name="EndCapRight" parent="." unique_id=1537132450 instance=ExtResource("6_wall")]
+visible = false
 position = Vector2(2400, -180)
 size = Vector2(16, 360)
 
@@ -65,13 +78,13 @@ position = Vector2(0, -100)
 collision_layer = 64
 size = Vector2(2400, 32)
 
-[node name="CivilianBarrierBottom" parent="." instance=ExtResource("6_wall")]
+[node name="CivilianBarrierBottom" parent="." unique_id=1957208044 instance=ExtResource("6_wall")]
 visible = false
 position = Vector2(0, 100)
 collision_layer = 64
 size = Vector2(2400, 16)
 
-[node name="PlayerBarrierBottom" parent="." instance=ExtResource("6_wall")]
+[node name="PlayerBarrierBottom" parent="." unique_id=216162262 instance=ExtResource("6_wall")]
 visible = false
 position = Vector2(0, 100)
 collision_layer = 128
@@ -190,10 +203,6 @@ position = Vector2(2200, -40)
 [node name="Fighter10" parent="." unique_id=903302325 instance=ExtResource("16_fighter")]
 position = Vector2(2330, 20)
 
-[node name="Binalar" type="Sprite2D" parent="." unique_id=484104745]
-position = Vector2(240, -55)
-texture = ExtResource("19_mpy61")
-
-[node name="AimCursor" type="Node" parent="."]
+[node name="AimCursor" type="Node" parent="." unique_id=1320693097]
 script = ExtResource("90_aimcursor")
 dot_texture = ExtResource("91_aimdot")
