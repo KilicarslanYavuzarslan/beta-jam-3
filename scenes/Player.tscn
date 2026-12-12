@@ -19,7 +19,7 @@
 [ext_resource type="Script" path="res://scripts/player/player_health.gd" id="17_health"]
 [ext_resource type="Script" path="res://scripts/components/health.gd" id="18_healthnode"]
 [ext_resource type="Resource" path="res://resources/stats/PlayerHealthStats.tres" id="19_healthstats"]
-[ext_resource type="SpriteFrames" path="res://resources/animations/NpcFrames.tres" id="20_frames"]
+[ext_resource type="SpriteFrames" path="res://resources/animations/McFrames.tres" id="20_frames"]
 [ext_resource type="Script" path="res://scripts/components/character_animator.gd" id="21_anim"]
 [ext_resource type="Script" path="res://scripts/player/player_sfx.gd" id="30_sfx"]
 [ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/küçük kar topu atış.wav" id="31_snd"]
@@ -149,11 +149,13 @@ script = ExtResource("18_healthnode")
 [node name="InvulnerableTimer" type="Timer" parent="PlayerHealth"]
 one_shot = true
 
-[node name="CharacterAnimator" type="Node" parent="." node_paths=PackedStringArray("sprite", "body", "aim")]
+[node name="CharacterAnimator" type="Node" parent="." node_paths=PackedStringArray("sprite", "body", "aim", "ammo", "thrower")]
 script = ExtResource("21_anim")
 sprite = NodePath("../Body/Sprite")
 body = NodePath("..")
 aim = NodePath("../Aim")
+ammo = NodePath("../Ammo")
+thrower = NodePath("../Thrower")
 
 [node name="UpdateTimer" type="Timer" parent="CharacterAnimator"]
 wait_time = 0.05
@@ -200,3 +202,4 @@ volume_db = -6.0
 [connection signal="timeout" from="DashTrail/SpawnTimer" to="DashTrail" method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="PlayerHealth/InvulnerableTimer" to="PlayerHealth" method="_on_invulnerable_timer_timeout"]
 [connection signal="timeout" from="CharacterAnimator/UpdateTimer" to="CharacterAnimator" method="_on_update_timer_timeout"]
+[connection signal="animation_finished" from="Body/Sprite" to="CharacterAnimator" method="_on_sprite_animation_finished"]

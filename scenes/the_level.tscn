@@ -18,6 +18,7 @@
 [ext_resource type="NavigationPolygon" path="res://resources/navigation/StreetNavigation.tres" id="17_nav"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HealthDisplay.tscn" id="18_health"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DeathScreen.tscn" id="19_death"]
+[ext_resource type="Texture2D" uid="uid://xc6wrs8dndx8" path="res://Art/Çevre Design-20261212T063133Z-1-001/Çevre Design/binalar.png" id="19_mpy61"]
 
 [node name="TheLevel" type="Node2D" unique_id=548905371]
 texture_filter = 1
@@ -173,3 +174,7 @@ position = Vector2(2200, -40)
 
 [node name="Fighter10" parent="." unique_id=903302325 instance=ExtResource("16_fighter")]
 position = Vector2(2330, 20)
+
+[node name="Binalar" type="Sprite2D" parent="." unique_id=484104745]
+position = Vector2(240, -55)
+texture = ExtResource("19_mpy61")
