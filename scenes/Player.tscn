@@ -30,7 +30,6 @@
 [ext_resource type="AudioStream" uid="uid://bqjogmt5xqnjk" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/buzda kayma sesi.wav" id="35_snd"]
 [ext_resource type="AudioStream" uid="uid://0bvw4r8sdykv" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/alternatif kar topu sesi.wav" id="36_snd"]
 [ext_resource type="AudioStream" uid="uid://c2unqoewl1nnq" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/ıyy sesi.mp3" id="37_snd"]
-[ext_resource type="AudioStream" uid="uid://d0h4txlgvffoh" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/combo aktif sesi.wav" id="38_snd"]
 [ext_resource type="Texture2D" uid="uid://ch86ok4kh83jo" path="res://Art/old/UI Design-20261212T063152Z-1-001/UI Design/kar topu.png" id="40_ball"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
@@ -200,10 +199,6 @@ volume_db = -6.0
 [node name="TargetDown" type="AudioStreamPlayer" parent="Sfx" unique_id=569322292]
 stream = ExtResource("37_snd")
 volume_db = -4.0
-
-[node name="Fever" type="AudioStreamPlayer" parent="Sfx" unique_id=1436124401]
-stream = ExtResource("38_snd")
-volume_db = -6.0
 
 [connection signal="animation_finished" from="Body/Sprite" to="CharacterAnimator" method="_on_sprite_animation_finished"]
 [connection signal="timeout" from="Ammo/ReloadTimer" to="Ammo" method="_on_reload_timer_timeout"]

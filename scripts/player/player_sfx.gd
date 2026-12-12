@@ -16,7 +16,6 @@ var _last_ammo: int = 0
 @onready var _dash: AudioStreamPlayer = $Dash
 @onready var _hit: AudioStreamPlayer = $Hit
 @onready var _target_down: AudioStreamPlayer = $TargetDown
-@onready var _fever: AudioStreamPlayer = $Fever
 
 
 func _ready() -> void:
@@ -28,7 +27,6 @@ func _ready() -> void:
 	dash.dash_started.connect(_on_dash_dash_started)
 	Events.target_hit.connect(_on_events_target_hit)
 	Events.civilian_downed.connect(_on_events_civilian_downed)
-	Events.snow_fever_changed.connect(_on_events_snow_fever_changed)
 
 
 ## A drop of one slot is the tap throw, two slots the charged throw. A rise is a reload.
@@ -55,8 +53,3 @@ func _on_events_target_hit(_target: Node, _damage: int, _direction: Vector2) -> 
 
 func _on_events_civilian_downed(_civilian: Node) -> void:
 	_target_down.play()
-
-
-func _on_events_snow_fever_changed(active: bool) -> void:
-	if active:
-		_fever.play()
