@@ -5,12 +5,20 @@
 [ext_resource type="Texture2D" uid="uid://dfibujckkw2va" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/credits.png" id="3_credits"]
 [ext_resource type="Texture2D" uid="uid://cv1oymgx3bqp6" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/exit.png" id="4_exit"]
 [ext_resource type="AudioStream" uid="uid://bxrlnv3bqvl0a" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/buton click.mp3" id="6_click"]
-[ext_resource type="Texture2D" uid="uid://1j43l3e6rebl" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/Dilara Akdemir.png" id="6_kncl5"]
-[ext_resource type="Texture2D" uid="uid://c380lw06dsf2" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/Berra Çalışkan.png" id="7_clp4r"]
 [ext_resource type="Script" uid="uid://cl63l2k0abrqu" path="res://scripts/ui/snowball_button.gd" id="7_sbtn"]
-[ext_resource type="Texture2D" uid="uid://4h6gyq4anhad" path="res://Art/UI Design-20261212T063152Z-1-001/creditsten geri dönme.png" id="8_back"]
-[ext_resource type="Texture2D" uid="uid://d16yswuca77tp" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/Yelliz Irmak Atabay.png" id="8_ee60a"]
-[ext_resource type="Texture2D" uid="uid://cbds0k0l02nwa" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/Kılıçaslan Yavuzaslan.png" id="9_qjd48"]
+[ext_resource type="Texture2D" uid="uid://b432dn8xm004t" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/creditsten geri dönme.png" id="8_back"]
+[ext_resource type="Texture2D" uid="uid://bxn2sihq46qg2" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/roles/game director.png" id="role_gamedir"]
+[ext_resource type="Texture2D" uid="uid://cumk8lveu4qgc" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/roles/producer.png" id="role_producer"]
+[ext_resource type="Texture2D" uid="uid://buxyn5y85the5" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/roles/narrative designer.png" id="role_narr"]
+[ext_resource type="Texture2D" uid="uid://dorwnqgoeg3dy" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/roles/concept artist.png" id="role_concept"]
+[ext_resource type="Texture2D" uid="uid://c7ghe5enoomr6" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/roles/2d artists.png" id="role_artists"]
+[ext_resource type="Texture2D" uid="uid://6ifbj1taibfo" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/roles/uı ux designer.png" id="role_ui"]
+[ext_resource type="Texture2D" uid="uid://b25w5er2qjasi" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/roles/programmers.png" id="role_prog"]
+[ext_resource type="Texture2D" uid="uid://bpruimvco120b" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/roles/audio director.png" id="role_audio"]
+[ext_resource type="Texture2D" uid="uid://1xwbsn4w3j46" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Dilara Akdemir.png" id="name_dilara"]
+[ext_resource type="Texture2D" uid="uid://ckxbg7mg5e1rs" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Berra Çalışkan.png" id="name_berra"]
+[ext_resource type="Texture2D" uid="uid://bdj36g60nmv00" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Yelliz Irmak Atabay.png" id="name_yelliz"]
+[ext_resource type="Texture2D" uid="uid://d2jq4s6ixdjyw" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Kılıçaslan Yavuzaslan.png" id="name_kilic"]
 
 [node name="MainMenu" type="Control" unique_id=1276052842]
 layout_mode = 3
@@ -83,7 +91,7 @@ ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("7_sbtn")
 
-[node name="CreditsBox" type="CenterContainer" parent="." unique_id=1990627273]
+[node name="CreditsBox" type="Control" parent="."]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -91,198 +99,274 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="Box" type="VBoxContainer" parent="CreditsBox" unique_id=1886925719]
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="Heading" type="Label" parent="CreditsBox/Box" unique_id=149870294]
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(0.1, 0.12, 0.25, 1)
-theme_override_font_sizes/font_size = 64
-text = "YAPIMCILAR"
-horizontal_alignment = 1
-
-[node name="Names" type="Label" parent="CreditsBox/Box" unique_id=1373498150]
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(0.1, 0.12, 0.25, 1)
-theme_override_font_sizes/font_size = 32
-text = "Saroz (kod)
-Sanatçılar (çizim ve ses)
-(isimler sonra eklenecek)"
-horizontal_alignment = 1
-
-[node name="CreditsPanel" type="Panel" parent="CreditsBox/Box" unique_id=1768734996]
-layout_mode = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="CreditsBox/Box/CreditsPanel" unique_id=1914734077]
+[node name="Center" type="CenterContainer" parent="CreditsBox"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="AllCreditsList" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer" unique_id=59990364]
+[node name="CreditsScroll" type="ScrollContainer" parent="CreditsBox/Center"]
+custom_minimum_size = Vector2(700, 960)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="CreditsList" type="VBoxContainer" parent="CreditsBox/Center/CreditsScroll"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 32
+
+[node name="GameDirector" type="HBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList"]
+layout_mode = 2
+theme_override_constants/separation = 24
 alignment = 1
 
-[node name="GameDirector" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList" unique_id=437068397]
+[node name="Role" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/GameDirector"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("role_gamedir")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Names" type="VBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList/GameDirector"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/GameDirector/Names"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+texture = ExtResource("name_dilara")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Producer" type="HBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList"]
 layout_mode = 2
 theme_override_constants/separation = 24
+alignment = 1
 
-[node name="GameDirectorBox" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/GameDirector" unique_id=1421478369]
+[node name="Role" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/Producer"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/GameDirector/GameDirectorBox" unique_id=656816346]
-layout_mode = 2
-text = "GAME DIRECTOR"
-
-[node name="NameTexture" type="TextureRect" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/GameDirector/GameDirectorBox" unique_id=108439878]
-layout_mode = 2
-texture = ExtResource("6_kncl5")
+size_flags_vertical = 4
+texture = ExtResource("role_producer")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="Producer" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList" unique_id=769766858]
+[node name="Names" type="VBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList/Producer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/Producer/Names"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+texture = ExtResource("name_berra")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NarrativeDesigner" type="HBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList"]
 layout_mode = 2
 theme_override_constants/separation = 24
+alignment = 1
 
-[node name="ProducerBox" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/Producer" unique_id=659986171]
+[node name="Role" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/NarrativeDesigner"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/Producer/ProducerBox" unique_id=1977487136]
-layout_mode = 2
-text = "PRODUCER"
-
-[node name="NameTexture" type="TextureRect" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/Producer/ProducerBox" unique_id=1576262748]
-layout_mode = 2
-texture = ExtResource("7_clp4r")
+size_flags_vertical = 4
+texture = ExtResource("role_narr")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="NarrativeDesigner" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList" unique_id=2037697836]
+[node name="Names" type="VBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList/NarrativeDesigner"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/NarrativeDesigner/Names"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+texture = ExtResource("name_yelliz")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ConceptArtist" type="HBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList"]
 layout_mode = 2
 theme_override_constants/separation = 24
+alignment = 1
 
-[node name="NarrativeDesignerBox" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/NarrativeDesigner" unique_id=577889437]
+[node name="Role" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/ConceptArtist"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/NarrativeDesigner/NarrativeDesignerBox" unique_id=627568811]
-layout_mode = 2
-text = "NARRATIVE DESIGNER"
-
-[node name="NameTexture" type="TextureRect" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/NarrativeDesigner/NarrativeDesignerBox" unique_id=1574670050]
-layout_mode = 2
-texture = ExtResource("8_ee60a")
+size_flags_vertical = 4
+texture = ExtResource("role_concept")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="ConceptArtist" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList" unique_id=887634180]
+[node name="Names" type="VBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList/ConceptArtist"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/ConceptArtist/Names"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+texture = ExtResource("name_yelliz")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Artists2D" type="HBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList"]
 layout_mode = 2
 theme_override_constants/separation = 24
+alignment = 1
 
-[node name="ConceptArtistBox" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/ConceptArtist" unique_id=1198249558]
+[node name="Role" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/Artists2D"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/ConceptArtist/ConceptArtistBox" unique_id=1069029187]
-layout_mode = 2
-text = "CONCEPT ARTIST"
-
-[node name="NameTexture" type="TextureRect" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/ConceptArtist/ConceptArtistBox" unique_id=1985324977]
-layout_mode = 2
-texture = ExtResource("8_ee60a")
+size_flags_vertical = 4
+texture = ExtResource("role_artists")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="2dArtist" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList" unique_id=414394905]
+[node name="Names" type="VBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList/Artists2D"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/Artists2D/Names"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+texture = ExtResource("name_yelliz")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name2" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/Artists2D/Names"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+texture = ExtResource("name_dilara")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UiUxDesigner" type="HBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList"]
 layout_mode = 2
 theme_override_constants/separation = 24
+alignment = 1
 
-[node name="2dArtistBox" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/2dArtist" unique_id=1272781472]
+[node name="Role" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/UiUxDesigner"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/2dArtist/2dArtistBox" unique_id=1241955820]
-layout_mode = 2
-text = "2D ARTISTS"
-
-[node name="NameTexture" type="TextureRect" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/2dArtist/2dArtistBox" unique_id=451095546]
-layout_mode = 2
-texture = ExtResource("8_ee60a")
+size_flags_vertical = 4
+texture = ExtResource("role_ui")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="NameTexture2" type="TextureRect" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/2dArtist/2dArtistBox" unique_id=868537118]
+[node name="Names" type="VBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList/UiUxDesigner"]
 layout_mode = 2
-texture = ExtResource("6_kncl5")
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/UiUxDesigner/Names"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+texture = ExtResource("name_dilara")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="UI Designer" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList" unique_id=1594421573]
+[node name="Programmers" type="HBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList"]
 layout_mode = 2
 theme_override_constants/separation = 24
+alignment = 1
 
-[node name="UI Designer" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/UI Designer" unique_id=865138403]
+[node name="Role" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/Programmers"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/UI Designer/UI Designer" unique_id=111637826]
-layout_mode = 2
-text = "UI DESIGNER"
-
-[node name="NameTexture" type="TextureRect" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/UI Designer/UI Designer" unique_id=595209129]
-layout_mode = 2
-texture = ExtResource("6_kncl5")
+size_flags_vertical = 4
+texture = ExtResource("role_prog")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="MainProgrammer" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList" unique_id=1108453500]
+[node name="Names" type="VBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList/Programmers"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/Programmers/Names"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+texture = ExtResource("name_kilic")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name2" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/Programmers/Names"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
+layout_mode = 2
+texture = ExtResource("name_berra")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AudioDirector" type="HBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList"]
 layout_mode = 2
 theme_override_constants/separation = 24
+alignment = 1
 
-[node name="MainProgrammerBox" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/MainProgrammer" unique_id=1175202620]
+[node name="Role" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/AudioDirector"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/MainProgrammer/MainProgrammerBox" unique_id=135875695]
-layout_mode = 2
-text = "MAIN PROGRAMMER"
-
-[node name="NameTexture" type="TextureRect" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/MainProgrammer/MainProgrammerBox" unique_id=1464802684]
-layout_mode = 2
-texture = ExtResource("9_qjd48")
+size_flags_vertical = 4
+texture = ExtResource("role_audio")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="SupporterProgrammer" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList" unique_id=440933127]
+[node name="Names" type="VBoxContainer" parent="CreditsBox/Center/CreditsScroll/CreditsList/AudioDirector"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="SupporterProgrammerBox" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/SupporterProgrammer" unique_id=1293914721]
+[node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/AudioDirector/Names"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/SupporterProgrammer/SupporterProgrammerBox" unique_id=902545705]
-layout_mode = 2
-text = "SUPPORTER PROGRAMMER"
-
-[node name="NameTexture" type="TextureRect" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/SupporterProgrammer/SupporterProgrammerBox" unique_id=1023613954]
-layout_mode = 2
-texture = ExtResource("7_clp4r")
+texture = ExtResource("name_berra")
+expand_mode = 1
 stretch_mode = 5
 
-[node name="AudioDirector" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList" unique_id=267089342]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="AudioDircetorBox" type="VBoxContainer" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/AudioDirector" unique_id=1500440134]
-layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/AudioDirector/AudioDircetorBox" unique_id=483882939]
-layout_mode = 2
-text = "AUDIO DIRECTOR"
-
-[node name="NameTexture" type="TextureRect" parent="CreditsBox/Box/CreditsPanel/ScrollContainer/AllCreditsList/AudioDirector/AudioDircetorBox" unique_id=1461061088]
-layout_mode = 2
-texture = ExtResource("7_clp4r")
-stretch_mode = 5
-
-[node name="BackButton" type="TextureButton" parent="CreditsBox/Box" unique_id=1682322305]
+[node name="BackButton" type="TextureButton" parent="CreditsBox"]
+texture_filter = 1
 custom_minimum_size = Vector2(144, 144)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -192.0
+offset_top = -192.0
+offset_right = -48.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
 texture_normal = ExtResource("8_back")
 ignore_texture_size = true
 stretch_mode = 5
@@ -319,12 +403,12 @@ one_shot = true
 [connection signal="mouse_exited" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_mouse_exited"]
 [connection signal="pressed" from="MenuBox/Buttons/Row/ExitButton" to="." method="_on_exit_button_pressed"]
 [connection signal="resized" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_resized"]
-[connection signal="button_down" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_button_down"]
-[connection signal="button_up" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_button_up"]
-[connection signal="focus_entered" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_focus_entered"]
-[connection signal="focus_exited" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_focus_exited"]
-[connection signal="mouse_entered" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_mouse_exited"]
-[connection signal="pressed" from="CreditsBox/Box/BackButton" to="." method="_on_back_button_pressed"]
-[connection signal="resized" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_resized"]
+[connection signal="button_down" from="CreditsBox/BackButton" to="CreditsBox/BackButton" method="_on_button_down"]
+[connection signal="button_up" from="CreditsBox/BackButton" to="CreditsBox/BackButton" method="_on_button_up"]
+[connection signal="focus_entered" from="CreditsBox/BackButton" to="CreditsBox/BackButton" method="_on_focus_entered"]
+[connection signal="focus_exited" from="CreditsBox/BackButton" to="CreditsBox/BackButton" method="_on_focus_exited"]
+[connection signal="mouse_entered" from="CreditsBox/BackButton" to="CreditsBox/BackButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CreditsBox/BackButton" to="CreditsBox/BackButton" method="_on_mouse_exited"]
+[connection signal="pressed" from="CreditsBox/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="resized" from="CreditsBox/BackButton" to="CreditsBox/BackButton" method="_on_resized"]
 [connection signal="timeout" from="StartDelay" to="." method="_on_start_delay_timeout"]

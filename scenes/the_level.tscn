@@ -14,7 +14,7 @@
 [ext_resource type="Resource" uid="uid://c2a8xywjkmf38" path="res://resources/stats/default_game_feel.tres" id="14_feelres"]
 [ext_resource type="Script" uid="uid://drre7ygd66p7m" path="res://scripts/systems/level_progress.gd" id="15_progress"]
 [ext_resource type="PackedScene" path="res://scenes/Fighter.tscn" id="16_fighter"]
-[ext_resource type="NavigationPolygon" path="res://resources/navigation/StreetNavigation.tres" id="17_nav"]
+[ext_resource type="NavigationPolygon" uid="uid://bymtvw25o22q8" path="res://resources/navigation/StreetNavigation.tres" id="17_nav"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HealthDisplay.tscn" id="18_health"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DeathScreen.tscn" id="19_death"]
 [ext_resource type="Texture2D" uid="uid://xc6wrs8dndx8" path="res://Art/Çevre Design-20261212T063133Z-1-001/Çevre Design/binalar.png" id="19_mpy61"]

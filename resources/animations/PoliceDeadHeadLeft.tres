@@ -1,6 +1,6 @@
 [gd_resource type="AtlasTexture" format=3]
 
-[ext_resource type="Texture2D" uid="uid://UIDPLACE" path="res://Art/Karakterler-20261212T063143Z-1-001/Karakterler/Correct/ölmüş polis.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://d4lt0318ss1vr" path="res://Art/Karakterler-20261212T063143Z-1-001/Karakterler/Correct/ölmüş polis.png" id="1_tex"]
 
 [resource]
 atlas = ExtResource("1_tex")
