@@ -14,7 +14,7 @@
 [ext_resource type="Resource" uid="uid://c2a8xywjkmf38" path="res://resources/stats/default_game_feel.tres" id="14_feelres"]
 [ext_resource type="Script" uid="uid://drre7ygd66p7m" path="res://scripts/systems/level_progress.gd" id="15_progress"]
 [ext_resource type="PackedScene" uid="uid://k1uoc0vjnecu" path="res://scenes/Fighter.tscn" id="16_fighter"]
-[ext_resource type="NavigationPolygon" path="res://resources/navigation/StreetNavigation.tres" id="17_nav"]
+[ext_resource type="NavigationPolygon" uid="uid://dvb3tiqn0vrx6" path="res://resources/navigation/StreetNavigation.tres" id="17_nav"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HealthDisplay.tscn" id="18_health"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DeathScreen.tscn" id="19_death"]
 [ext_resource type="Texture2D" uid="uid://bkyadxvdlkfdt" path="res://Art/new1/buildings/map boş.png" id="30_map"]
@@ -31,6 +31,8 @@
 [ext_resource type="Resource" path="res://resources/props/BushProp.tres" id="93_bush"]
 [ext_resource type="Resource" path="res://resources/props/StumpProp.tres" id="93_stump"]
 [ext_resource type="Resource" path="res://resources/props/TreeDecoratedProp.tres" id="93_treedeco"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/ReloadHint.tscn" id="42_hint"]
 
 [node name="TheLevel" type="Node2D" unique_id=548905371]
 texture_filter = 1
@@ -164,6 +166,9 @@ world_bounds = Rect2i(0, -171, 2880, 272)
 [node name="AmmoTray" parent="HUD" unique_id=1909130659 node_paths=PackedStringArray("ammo") instance=ExtResource("4_tray")]
 ammo = NodePath("../../Player/Ammo")
 
+[node name="ReloadHint" parent="HUD" node_paths=PackedStringArray("ammo") instance=ExtResource("42_hint")]
+ammo = NodePath("../../Player/Ammo")
+
 [node name="ComboBar" parent="HUD" unique_id=730973952 instance=ExtResource("8_combobar")]
 
 [node name="SnowFeverConfetti" parent="HUD" unique_id=1415515108 instance=ExtResource("9_confetti")]
@@ -188,6 +193,10 @@ camera = NodePath("../GameCamera")
 [node name="PoliceProgress" type="Node" parent="." unique_id=910038529 node_paths=PackedStringArray("police")]
 script = ExtResource("41_police")
 police = NodePath("../Police")
+
+[node name="PoliceProgress2" type="Node" parent="." node_paths=PackedStringArray("police")]
+police = NodePath("../Police2")
+script = ExtResource("41_police")
 
 [node name="LevelProgress" type="Node" parent="." unique_id=1145195221]
 script = ExtResource("15_progress")
@@ -445,7 +454,7 @@ position = Vector2(2830, 10)
 [node name="LevelEnding" type="Node" parent="." unique_id=741964158]
 script = ExtResource("34_ending")
 ending_scene = "res://scenes/ending/Ending.tscn"
-delay = 3.0
+delay = 5.0
 
 [node name="Timer" type="Timer" parent="LevelEnding" unique_id=1932068928]
 one_shot = true

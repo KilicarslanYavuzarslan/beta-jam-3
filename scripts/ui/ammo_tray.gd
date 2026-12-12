@@ -15,11 +15,9 @@ const DENIED_COLOR := Color(1.0, 0.35, 0.35, 1.0)
 var _slots: Array[TextureRect] = []
 var _flash_tween: Tween
 var _reload_tween: Tween
-var _hint_tween: Tween
 
 @onready var _slot_row: HBoxContainer = $Slots
 @onready var _reload_bar: ColorRect = $ReloadBar
-@onready var _reload_hint: Label = $ReloadHint
 
 
 func _ready() -> void:
@@ -31,7 +29,6 @@ func _ready() -> void:
 	ammo.reload_finished.connect(_on_reload_finished)
 	ammo.throw_denied.connect(_on_throw_denied)
 	_reload_bar.hide()
-	_reload_hint.hide()
 	_on_ammo_changed(ammo.current, ammo.max_ammo)
 
 
@@ -55,24 +52,9 @@ func _add_slot() -> void:
 func _on_ammo_changed(current: int, _maximum: int) -> void:
 	for i in _slots.size():
 		_slots[i].modulate = FULL_COLOR if i < current else EMPTY_COLOR
-	_set_hint_visible(current == 0)
-
-
-## The "(R) to reload" hint blinks while the tray is empty and no reload runs.
-func _set_hint_visible(shown: bool) -> void:
-	if shown == _reload_hint.visible:
-		return
-	_reload_hint.visible = shown
-	if _hint_tween:
-		_hint_tween.kill()
-	if shown:
-		_hint_tween = create_tween().set_loops()
-		_hint_tween.tween_property(_reload_hint, "modulate:a", 0.35, 0.5)
-		_hint_tween.tween_property(_reload_hint, "modulate:a", 1.0, 0.5)
 
 
 func _on_reload_started(duration: float) -> void:
-	_set_hint_visible(false)
 	_reload_bar.scale.x = 0.0
 	_reload_bar.show()
 	_reload_tween = create_tween()
