@@ -1,0 +1,58 @@
+class_name AmmoTray
+extends Control
+## HUD view of the ammo tray. Draws one square per slot and only reacts to
+## PlayerAmmo's signals; it never changes ammo itself.
+
+const SLOT_SIZE := Vector2(40.0, 40.0)
+const FULL_COLOR := Color(1.0, 1.0, 1.0, 1.0)
+const EMPTY_COLOR := Color(1.0, 1.0, 1.0, 0.15)
+const DENIED_COLOR := Color(1.0, 0.35, 0.35, 1.0)
+
+@export var ammo: PlayerAmmo
+
+var _slots: Array[ColorRect] = []
+var _flash_tween: Tween
+var _reload_tween: Tween
+
+@onready var _slot_row: HBoxContainer = $Slots
+@onready var _reload_bar: ColorRect = $ReloadBar
+
+
+func _ready() -> void:
+	for i in ammo.stats.max_ammo:
+		var slot := ColorRect.new()
+		slot.custom_minimum_size = SLOT_SIZE
+		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_slot_row.add_child(slot)
+		_slots.append(slot)
+	ammo.ammo_changed.connect(_on_ammo_changed)
+	ammo.reload_started.connect(_on_reload_started)
+	ammo.reload_finished.connect(_on_reload_finished)
+	ammo.throw_denied.connect(_on_throw_denied)
+	_reload_bar.hide()
+	_on_ammo_changed(ammo.current, ammo.stats.max_ammo)
+
+
+func _on_ammo_changed(current: int, _maximum: int) -> void:
+	for i in _slots.size():
+		_slots[i].color = FULL_COLOR if i < current else EMPTY_COLOR
+
+
+func _on_reload_started(duration: float) -> void:
+	_reload_bar.scale.x = 0.0
+	_reload_bar.show()
+	_reload_tween = create_tween()
+	_reload_tween.tween_property(_reload_bar, "scale:x", 1.0, duration)
+
+
+func _on_reload_finished() -> void:
+	_reload_bar.hide()
+
+
+## Brief red flash on the whole tray.
+func _on_throw_denied() -> void:
+	if _flash_tween:
+		_flash_tween.kill()
+	modulate = DENIED_COLOR
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(self, "modulate", Color.WHITE, 0.25)

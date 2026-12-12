@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c5fdkpidygu4c"]
+
+[ext_resource type="Script" uid="uid://c72i1gxt0sylh" path="res://scripts/targets/civilian.gd" id="1_7cw27"]
+[ext_resource type="Resource" uid="uid://carpqehb8rfpb" path="res://resources/stats/civilian_stats.tres" id="2_qyhwv"]
+[ext_resource type="Script" uid="uid://cuw05xfe6rr4t" path="res://scripts/components/hurtbox.gd" id="3_hcn61"]
+[ext_resource type="Script" uid="uid://b43bgj0lxcgyq" path="res://scripts/components/health.gd" id="4_oqvdo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gybhv"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i8dbe"]
+size = Vector2(16, 32)
+
+[node name="Civilian" type="CharacterBody2D" unique_id=1087824423]
+collision_layer = 2
+collision_mask = 32
+motion_mode = 1
+script = ExtResource("1_7cw27")
+stats = ExtResource("2_qyhwv")
+
+[node name="FootShape" type="CollisionShape2D" parent="." unique_id=36545687]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_gybhv")
+
+[node name="Body" type="ColorRect" parent="." unique_id=1407134318]
+offset_left = -8.0
+offset_top = -32.0
+offset_right = 8.0
+mouse_filter = 2
+color = Color(0.35, 0.78, 0.95, 1)
+
+[node name="SnowAngelMark" type="ColorRect" parent="." unique_id=547355367]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+mouse_filter = 2
+color = Color(0.92, 0.97, 1, 0.85)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1993681338]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_hcn61")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox" unique_id=687791686]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_i8dbe")
+
+[node name="Health" type="Node" parent="." unique_id=927070625]
+script = ExtResource("4_oqvdo")
+max_health = 1
+
+[node name="StateTimer" type="Timer" parent="." unique_id=1009899684]
+one_shot = true

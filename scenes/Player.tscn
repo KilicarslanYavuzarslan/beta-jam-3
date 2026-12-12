@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Resource" path="res://resources/stats/PlayerStats.tres" id="2_stats"]
+[ext_resource type="Script" path="res://scripts/player/player_aim.gd" id="3_aim"]
+[ext_resource type="Script" path="res://scripts/player/player_thrower.gd" id="4_thrower"]
+[ext_resource type="PackedScene" path="res://scenes/Snowball.tscn" id="5_snowball"]
+[ext_resource type="Resource" path="res://resources/stats/TapSnowballStats.tres" id="6_tapstats"]
+[ext_resource type="Script" path="res://scripts/player/player_ammo.gd" id="7_ammo"]
+[ext_resource type="Resource" path="res://resources/stats/AmmoStats.tres" id="8_ammostats"]
+[ext_resource type="Resource" path="res://resources/stats/ChargedSnowballStats.tres" id="9_charged"]
+[ext_resource type="Script" path="res://scripts/player/charge_indicator.gd" id="10_indicator"]
+[ext_resource type="Script" path="res://scripts/player/player_dash.gd" id="11_dash"]
+[ext_resource type="Script" path="res://scripts/player/dash_trail.gd" id="12_trail"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(12, 6)
+
+[node name="Player" type="CharacterBody2D"]
+collision_mask = 32
+motion_mode = 1
+script = ExtResource("1_player")
+stats = ExtResource("2_stats")
+
+[node name="Body" type="ColorRect" parent="."]
+mouse_filter = 2
+offset_left = -8.0
+offset_top = -32.0
+offset_right = 8.0
+color = Color(0.9, 0.3, 0.3, 1)
+
+[node name="FeetShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Aim" type="Node2D" parent="."]
+position = Vector2(0, -16)
+script = ExtResource("3_aim")
+
+[node name="Arm" type="Line2D" parent="Aim"]
+points = PackedVector2Array(0, 0, 14, 0)
+width = 2.0
+
+[node name="Dot" type="Polygon2D" parent="Aim"]
+position = Vector2(28, 0)
+color = Color(1, 0.9, 0.2, 1)
+polygon = PackedVector2Array(-2, -2, 2, -2, 2, 2, -2, 2)
+
+[node name="Thrower" type="Node" parent="." node_paths=PackedStringArray("aim", "ammo")]
+script = ExtResource("4_thrower")
+aim = NodePath("../Aim")
+ammo = NodePath("../Ammo")
+snowball_scene = ExtResource("5_snowball")
+tap_stats = ExtResource("6_tapstats")
+charged_stats = ExtResource("9_charged")
+
+[node name="Cooldown" type="Timer" parent="Thrower"]
+one_shot = true
+
+[node name="Ammo" type="Node" parent="."]
+script = ExtResource("7_ammo")
+stats = ExtResource("8_ammostats")
+
+[node name="ReloadTimer" type="Timer" parent="Ammo"]
+one_shot = true
+
+[node name="ChargeIndicator" type="Node2D" parent="." node_paths=PackedStringArray("thrower")]
+position = Vector2(0, -44)
+script = ExtResource("10_indicator")
+thrower = NodePath("../Thrower")
+
+[node name="Ball" type="Polygon2D" parent="ChargeIndicator"]
+polygon = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+
+[node name="Dash" type="Node" parent="."]
+script = ExtResource("11_dash")
+stats = ExtResource("2_stats")
+
+[node name="Cooldown" type="Timer" parent="Dash"]
+process_callback = 0
+one_shot = true
+
+[node name="DashTrail" type="Node" parent="." node_paths=PackedStringArray("dash", "target")]
+script = ExtResource("12_trail")
+dash = NodePath("../Dash")
+target = NodePath("..")
+
+[node name="SpawnTimer" type="Timer" parent="DashTrail"]
+process_callback = 0
+wait_time = 0.03
+
+[connection signal="timeout" from="Ammo/ReloadTimer" to="Ammo" method="_on_reload_timer_timeout"]
+[connection signal="timeout" from="DashTrail/SpawnTimer" to="DashTrail" method="_on_spawn_timer_timeout"]

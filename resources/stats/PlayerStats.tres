@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlayerStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/player_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+max_speed = 120.0
+acceleration = 1000.0
+deceleration = 1400.0
+charge_speed_multiplier = 0.4
+dash_distance = 80.0
+dash_speed = 520.0
+dash_cooldown = 0.7

@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://whyshdxh7shq"]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/DebugGrid.tscn" id="2_grid"]
+[ext_resource type="PackedScene" path="res://scenes/GameCamera.tscn" id="3_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/AmmoTray.tscn" id="4_tray"]
+[ext_resource type="Script" uid="uid://bjvd2aj8wubav" path="res://scripts/ui/remaining_counter.gd" id="6_pvaaj"]
+[ext_resource type="PackedScene" path="res://scenes/Wall.tscn" id="6_wall"]
+[ext_resource type="Script" uid="uid://clfdlt6thdteb" path="res://scripts/ui/combo_bar.gd" id="7_pgims"]
+[ext_resource type="PackedScene" uid="uid://c5fdkpidygu4c" path="res://scenes/Civilian.tscn" id="7_pvaaj"]
+[ext_resource type="Script" uid="uid://dqsel208cvk2y" path="res://scripts/ui/snow_fever_confetti.gd" id="8_qctt2"]
+[ext_resource type="Script" uid="uid://blwg44plhj2nt" path="res://scripts/systems/combo_manager.gd" id="9_l0jj6"]
+[ext_resource type="Script" uid="uid://c6pcrsh4qr5n" path="res://scripts/systems/hit_feel_manager.gd" id="11_e4akb"]
+[ext_resource type="Resource" uid="uid://c2a8xywjkmf38" path="res://resources/stats/default_game_feel.tres" id="12_mame6"]
+
+[node name="TheLevel" type="Node2D" unique_id=559544797]
+texture_filter = 1
+
+[node name="StreetFloor" type="ColorRect" parent="." unique_id=343558924]
+offset_top = -78.0
+offset_right = 2400.0
+offset_bottom = 122.0
+mouse_filter = 2
+color = Color(0.32, 0.32, 0.36, 1)
+
+[node name="DebugGrid" parent="." unique_id=571403728 instance=ExtResource("2_grid")]
+half_extent = 2432
+
+[node name="BuildingsTop" parent="." unique_id=1779678004 instance=ExtResource("6_wall")]
+position = Vector2(0, -180)
+size = Vector2(2400, 80)
+
+[node name="BuildingsBottom" parent="." unique_id=822577051 instance=ExtResource("6_wall")]
+position = Vector2(0, 100)
+size = Vector2(2400, 80)
+
+[node name="EndCapLeft" parent="." unique_id=186857251 instance=ExtResource("6_wall")]
+position = Vector2(-16, -180)
+size = Vector2(16, 360)
+
+[node name="EndCapRight" parent="." unique_id=591598348 instance=ExtResource("6_wall")]
+position = Vector2(2400, -180)
+size = Vector2(16, 360)
+
+[node name="Crate1" parent="." unique_id=1596247147 instance=ExtResource("6_wall")]
+position = Vector2(700, -20)
+size = Vector2(24, 24)
+
+[node name="Crate2" parent="." unique_id=289426727 instance=ExtResource("6_wall")]
+position = Vector2(1400, 10)
+size = Vector2(24, 24)
+
+[node name="Player" parent="." unique_id=1924862724 groups=["player"] instance=ExtResource("1_player")]
+position = Vector2(120, 0)
+
+[node name="GameCamera" parent="." unique_id=2069875255 node_paths=PackedStringArray("target") instance=ExtResource("3_cam")]
+target = NodePath("../Player")
+world_bounds = Rect2i(0, -180, 2400, 360)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1373800111]
+
+[node name="AmmoTray" parent="HUD" unique_id=2075807463 node_paths=PackedStringArray("ammo") instance=ExtResource("4_tray")]
+ammo = NodePath("../../Player/Ammo")
+
+[node name="Label" type="Label" parent="HUD" unique_id=1909727662]
+offset_left = -9.0
+offset_top = 4.0
+offset_right = 191.0
+offset_bottom = 27.0
+scale = Vector2(1.5, 1.5)
+text = "KALAN OYUNCU: 7"
+horizontal_alignment = 1
+script = ExtResource("6_pvaaj")
+
+[node name="ProgressBar" type="ProgressBar" parent="HUD" unique_id=1798679325]
+offset_left = 32.0
+offset_top = 37.0
+offset_right = 124.0
+offset_bottom = 88.0
+script = ExtResource("7_pgims")
+
+[node name="Control" type="Control" parent="HUD" unique_id=75303058]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_qctt2")
+
+[node name="Civilian" parent="." unique_id=1087824423 instance=ExtResource("7_pvaaj")]
+position = Vector2(400, -40)
+
+[node name="Civilian2" parent="." unique_id=264792276 instance=ExtResource("7_pvaaj")]
+position = Vector2(600, 41)
+
+[node name="Civilian3" parent="." unique_id=2050349638 instance=ExtResource("7_pvaaj")]
+position = Vector2(900, -60)
+
+[node name="Civilian4" parent="." unique_id=1527230094 instance=ExtResource("7_pvaaj")]
+position = Vector2(1200, 30)
+
+[node name="Civilian5" parent="." unique_id=1734086486 instance=ExtResource("7_pvaaj")]
+position = Vector2(1500, -20)
+
+[node name="Civilian6" parent="." unique_id=814303676 instance=ExtResource("7_pvaaj")]
+position = Vector2(1900, 50)
+
+[node name="ComboManager" type="Node" parent="." unique_id=643224787]
+script = ExtResource("9_l0jj6")
+
+[node name="HitFeelManager" type="Node" parent="." unique_id=276358063]
+script = ExtResource("11_e4akb")
+feel = ExtResource("12_mame6")

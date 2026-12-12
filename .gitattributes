@@ -1,0 +1,17 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+# Art and audio are binary: never touch line endings or diff them as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.psd binary
+*.aseprite binary
+*.ase binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.docx binary

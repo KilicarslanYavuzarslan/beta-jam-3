@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="GameFeel" format=3 uid="uid://c2a8xywjkmf38"]
+
+[ext_resource type="Script" uid="uid://bxjq26sladkxg" path="res://scripts/resources/game_feel.gd" id="1_l5rmd"]
+
+[resource]
+script = ExtResource("1_l5rmd")
+metadata/_custom_type_script = "uid://bxjq26sladkxg"

@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="CivilianStats" format=3 uid="uid://carpqehb8rfpb"]
+
+[ext_resource type="Script" uid="uid://cmkm2vc5af7sx" path="res://scripts/resources/civilian_stats.gd" id="1_umiq2"]
+
+[resource]
+script = ExtResource("1_umiq2")
