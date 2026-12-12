@@ -19,13 +19,16 @@ const FACING_HOLD_TICKS := 8
 ## Only for the player: a drop in ammo means a snowball was thrown.
 @export var ammo: PlayerAmmo
 @export var thrower: PlayerThrower
+## Only for the player: how much faster a quick tap throw plays than the
+## throw that follows a charge (1.0 = same speed).
+@export var tap_throw_speed_scale: float = 1.6
 ## Only for NPCs: a hit freezes the facing for a moment.
 @export var hurtbox: Hurtbox
-## Only for NPCs: the lying sprite and its two pictures (head on the left or
-## on the right). The one matching the way the character was looking is shown.
+## Only for NPCs: the lying sprite and its two pictures. The picture whose face
+## looks the same way the character was looking is shown.
 @export var dead_sprite: Sprite2D
-@export var dead_texture_left: Texture2D
-@export var dead_texture_right: Texture2D
+@export var dead_texture_facing_left: Texture2D
+@export var dead_texture_facing_right: Texture2D
 
 var _facing_right: bool = true
 var _charging: bool = false
@@ -89,6 +92,8 @@ func _on_ammo_ammo_changed(current: int, _maximum: int) -> void:
 		sprite.play(&"throw_" + _side())
 		if _released_from_charge:
 			sprite.set_frame_and_progress(1, 0.0)
+		else:
+			sprite.speed_scale = tap_throw_speed_scale
 		_released_from_charge = false
 
 
@@ -100,10 +105,12 @@ func _on_thrower_charging_changed(is_charging: bool) -> void:
 ## Connected to the sprite's animation_finished signal in the scene.
 func _on_sprite_animation_finished() -> void:
 	_throwing = false
+	sprite.speed_scale = 1.0
 
 
-## The character is down: stop animating and lie down the way it was looking.
+## The character is down: stop animating and lie down with the face looking
+## the way the character was looking.
 ## Called the moment health runs out, before the hit can change the facing.
 func stop() -> void:
 	$UpdateTimer.stop()
-	dead_sprite.texture = dead_texture_right if _facing_right else dead_texture_left
+	dead_sprite.texture = dead_texture_facing_right if _facing_right else dead_texture_facing_left

@@ -114,8 +114,8 @@ sprite = NodePath("../Body/Sprite")
 body = NodePath("..")
 dead_sprite = NodePath("../SnowAngelMark/DeadSprite")
 hurtbox = NodePath("../Hurtbox")
-dead_texture_left = ExtResource("22_dead")
-dead_texture_right = ExtResource("23_dead_right")
+dead_texture_facing_right = ExtResource("22_dead")
+dead_texture_facing_left = ExtResource("23_dead_right")
 
 [node name="UpdateTimer" type="Timer" parent="CharacterAnimator"]
 wait_time = 0.05

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/start.png" id="2_start"]
 [ext_resource type="Texture2D" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/credits.png" id="3_credits"]
 [ext_resource type="Texture2D" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/exit.png" id="4_exit"]
+[ext_resource type="Texture2D" path="res://Art/UI Design-20261212T063152Z-1-001/creditsten geri dönme.png" id="8_back"]
 [ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/buton click.mp3" id="6_click"]
 
 [node name="MainMenu" type="Control"]
@@ -107,12 +108,14 @@ Sanatçılar (çizim ve ses)
 (isimler sonra eklenecek)"
 horizontal_alignment = 1
 
-[node name="BackButton" type="Button" parent="CreditsBox/Box"]
-custom_minimum_size = Vector2(320, 72)
+[node name="BackButton" type="TextureButton" parent="CreditsBox/Box"]
+custom_minimum_size = Vector2(144, 144)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 32
-text = "GERİ"
+texture_normal = ExtResource("8_back")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("7_sbtn")
 
 [node name="ClickSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_click")
@@ -147,3 +150,10 @@ one_shot = true
 [connection signal="button_down" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_button_down"]
 [connection signal="button_up" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_button_up"]
 [connection signal="resized" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_resized"]
+[connection signal="mouse_entered" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_mouse_exited"]
+[connection signal="focus_entered" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_focus_entered"]
+[connection signal="focus_exited" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_focus_exited"]
+[connection signal="button_down" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_button_down"]
+[connection signal="button_up" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_button_up"]
+[connection signal="resized" from="CreditsBox/Box/BackButton" to="CreditsBox/Box/BackButton" method="_on_resized"]
