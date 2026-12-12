@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dde1blrhcid7o"]
 
-[ext_resource type="Script" path="res://scripts/ui/ammo_tray.gd" id="1_tray"]
-[ext_resource type="Texture2D" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/kar topu.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://ixsu6m33sbp3" path="res://scripts/ui/ammo_tray.gd" id="1_tray"]
+[ext_resource type="Texture2D" uid="uid://ch86ok4kh83jo" path="res://Art/old/UI Design-20261212T063152Z-1-001/UI Design/kar topu.png" id="2_icon"]
 
-[node name="AmmoTray" type="Control"]
+[node name="AmmoTray" type="Control" unique_id=1634787890]
 layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
@@ -17,14 +17,14 @@ mouse_filter = 2
 script = ExtResource("1_tray")
 slot_icon = ExtResource("2_icon")
 
-[node name="Slots" type="HBoxContainer" parent="."]
+[node name="Slots" type="HBoxContainer" parent="." unique_id=455941490]
 layout_mode = 0
 offset_right = 280.0
 offset_bottom = 40.0
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="ReloadBar" type="ColorRect" parent="."]
+[node name="ReloadBar" type="ColorRect" parent="." unique_id=721704808]
 layout_mode = 0
 offset_top = 48.0
 offset_right = 280.0

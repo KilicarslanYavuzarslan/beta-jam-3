@@ -31,7 +31,7 @@ var _windup_tween: Tween
 @onready var _state_timer: Timer = $StateTimer
 @onready var _path_timer: Timer = $PathTimer
 @onready var _cooldown_timer: Timer = $CooldownTimer
-@onready var _windup_ball: ColorRect = $WindupBall
+@onready var _warning_mark: Sprite2D = $WarningMark
 @onready var _throw_sound: AudioStreamPlayer2D = $ThrowSound
 @onready var _animator: CharacterAnimator = $CharacterAnimator
 @onready var _agent: NavigationAgent2D = $NavigationAgent2D
@@ -115,7 +115,7 @@ func _enter_attack() -> void:
 	_path_timer.stop()
 	_state_timer.start(stats.windup_duration)
 	_animator.begin_windup()
-	_windup_ball.show()
+	_warning_mark.show()
 	_windup_tween = create_tween()
 	_windup_tween.tween_property(_body, "modulate", Color(1.0, 0.45, 0.4), stats.windup_duration)
 
@@ -124,7 +124,7 @@ func _end_windup() -> void:
 	_animator.end_windup()
 	if _windup_tween:
 		_windup_tween.kill()
-	_windup_ball.hide()
+	_warning_mark.hide()
 	_body.modulate = Color.WHITE
 
 

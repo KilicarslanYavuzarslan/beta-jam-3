@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c2unqoewl1nnq"
+path="res://.godot/imported/ıyy sesi.mp3-e2dbcef158776f98e2a87b19f738ceff.mp3str"
+
+[deps]
+
+source_file="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/ıyy sesi.mp3"
+dest_files=["res://.godot/imported/ıyy sesi.mp3-e2dbcef158776f98e2a87b19f738ceff.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

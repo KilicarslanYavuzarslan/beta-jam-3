@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bb3015meslu5q"
+path="res://.godot/imported/limonatalı kar topu sesi.wav-002a6f977e33d34673a454187ee91a1a.sample"
+
+[deps]
+
+source_file="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/limonatalı kar topu sesi.wav"
+dest_files=["res://.godot/imported/limonatalı kar topu sesi.wav-002a6f977e33d34673a454187ee91a1a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

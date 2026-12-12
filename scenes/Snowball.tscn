@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/projectiles/snowball.gd" id="1_ball"]
-[ext_resource type="Texture2D" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/kar topu.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://dcs353w0hq814" path="res://scripts/projectiles/snowball.gd" id="1_ball"]
+[ext_resource type="Texture2D" uid="uid://ch86ok4kh83jo" path="res://Art/old/UI Design-20261212T063152Z-1-001/UI Design/kar topu.png" id="2_tex"]
+
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
 radius = 3.0

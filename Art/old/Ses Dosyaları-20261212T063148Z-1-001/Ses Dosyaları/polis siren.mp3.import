@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d3imasbqu3hf7"
+path="res://.godot/imported/polis siren.mp3-93f9fe37e5ac47e3c38e4a62b262f3cc.mp3str"
+
+[deps]
+
+source_file="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/polis siren.mp3"
+dest_files=["res://.godot/imported/polis siren.mp3-93f9fe37e5ac47e3c38e4a62b262f3cc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

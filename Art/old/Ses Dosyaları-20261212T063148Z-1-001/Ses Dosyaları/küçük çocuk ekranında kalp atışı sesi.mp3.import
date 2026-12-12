@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://khsekuc7tvi1"
+path="res://.godot/imported/küçük çocuk ekranında kalp atışı sesi.mp3-4ff3e6e737df45420ce4b2e9825e4afd.mp3str"
+
+[deps]
+
+source_file="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/küçük çocuk ekranında kalp atışı sesi.mp3"
+dest_files=["res://.godot/imported/küçük çocuk ekranında kalp atışı sesi.mp3-4ff3e6e737df45420ce4b2e9825e4afd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" uid="uid://dd7uaa0qpfi4t" path="res://Art/new1/character/kız kardeş (1).png" id="1_tex"]
+
+[resource]
+atlas = ExtResource("1_tex")
+region = Rect2(26, 14, 32, 19)

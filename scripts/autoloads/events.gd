@@ -25,6 +25,8 @@ signal civilian_downed(civilian: Node)
 ## Civilians still standing (not counting Leo).
 signal remaining_changed(remaining: int)
 signal level_cleared
+## The little sister at the end of the street was hit: the game is over.
+signal sister_killed
 
 # --- Player health ---
 signal player_health_changed(current: int, maximum: int)

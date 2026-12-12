@@ -31,6 +31,11 @@ const FACING_HOLD_TICKS := 8
 @export var dead_texture_facing_left: Texture2D
 @export var dead_texture_facing_right: Texture2D
 
+## Only for civilians: one of these is picked at random when the character
+## appears (for example a man or a woman). Leave empty to keep the scene's own
+## pictures (fighters).
+@export var looks: Array[NpcLook] = []
+
 var _facing_right: bool = true
 var _charging: bool = false
 var _throwing: bool = false
@@ -41,6 +46,8 @@ var _hold_ticks: int = 0
 
 
 func _ready() -> void:
+	if not looks.is_empty():
+		_apply_look(looks.pick_random())
 	if not aim:
 		# NPCs start looking a random way, so a crowd does not all face right.
 		_facing_right = randf() < 0.5
@@ -70,6 +77,12 @@ func _on_update_timer_timeout() -> void:
 		return
 	var action := "walk" if velocity.length() > MOVING_SPEED else "idle"
 	sprite.play(StringName(action + "_" + side))
+
+
+func _apply_look(look: NpcLook) -> void:
+	sprite.sprite_frames = look.frames
+	dead_texture_facing_left = look.dead_facing_left
+	dead_texture_facing_right = look.dead_facing_right
 
 
 ## Look toward a horizontal direction (used by fighters facing their target).
