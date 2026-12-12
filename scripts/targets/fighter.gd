@@ -114,12 +114,14 @@ func _enter_attack() -> void:
 	_animator.face_toward(_target.global_position.x - global_position.x)
 	_path_timer.stop()
 	_state_timer.start(stats.windup_duration)
+	_animator.begin_windup()
 	_windup_ball.show()
 	_windup_tween = create_tween()
 	_windup_tween.tween_property(_body, "modulate", Color(1.0, 0.45, 0.4), stats.windup_duration)
 
 
 func _end_windup() -> void:
+	_animator.end_windup()
 	if _windup_tween:
 		_windup_tween.kill()
 	_windup_ball.hide()
@@ -128,6 +130,7 @@ func _end_windup() -> void:
 
 func _throw() -> void:
 	_animator.face_toward(_target.global_position.x - global_position.x)
+	_animator.play_throw()
 	var origin := global_position + Vector2(0.0, -stats.throw_height)
 	var aim_point := _target.global_position + Vector2(0.0, -stats.throw_height)
 	var snowball: Snowball = snowball_scene.instantiate()

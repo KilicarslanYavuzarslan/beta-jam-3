@@ -1,23 +1,25 @@
 class_name ComboBar
 extends Control
-## HUD combo bar. Fills with hits, turns gold during Snow Fever and shows the
-## hit streak. Hidden while there is nothing to show. Listens to Events only.
+## HUD combo bar made of two pictures (empty and full). It fills with hits
+## and brightens while the ultimate is ready or Snow Fever is on. Hidden
+## while there is nothing to show. Listens to Events only.
 
-const BAR_COLOR := Color(0.25, 0.85, 1.0)
-const FEVER_COLOR := Color(1.0, 0.88, 0.15)
+## Colour multiplier of the fill at the bright end of the pulse.
+@export var pulse_tint: Color = Color(1.5, 1.5, 1.9, 1.0)
+@export var pulse_duration: float = 0.45
+@export var fill_tween_duration: float = 0.15
 
 var _ratio: float = 0.0
-var _streak: int = 0
 var _fever: bool = false
+var _fill_tween: Tween
+var _pulse_tween: Tween
 
-@onready var _bar: ProgressBar = $Bar
-@onready var _label: Label = $Label
-@onready var _fill: StyleBoxFlat = _bar.get_theme_stylebox(&"fill")
+@onready var _bar: TextureProgressBar = $Bar
 
 
 func _ready() -> void:
+	_bar.max_value = 1.0
 	Events.combo_bar_changed.connect(_on_events_combo_bar_changed)
-	Events.streak_changed.connect(_on_events_streak_changed)
 	Events.snow_fever_changed.connect(_on_events_snow_fever_changed)
 	_refresh()
 
@@ -27,23 +29,27 @@ func _on_events_combo_bar_changed(ratio: float) -> void:
 	_refresh()
 
 
-func _on_events_streak_changed(streak: int) -> void:
-	_streak = streak
-	_refresh()
-
-
 func _on_events_snow_fever_changed(active: bool) -> void:
 	_fever = active
 	_refresh()
 
 
 func _refresh() -> void:
-	visible = _ratio > 0.0 or _streak > 0 or _fever
-	_bar.value = _ratio * 100.0
-	_fill.bg_color = FEVER_COLOR if _fever else BAR_COLOR
-	if _fever:
-		_label.text = "SNOW FEVER! x%d" % _streak
-	elif _ratio >= 1.0:
-		_label.text = "SAĞ TIK: ULTIMATE"
-	else:
-		_label.text = "COMBO x%d" % _streak
+	visible = _ratio > 0.0 or _fever
+	if _fill_tween:
+		_fill_tween.kill()
+	_fill_tween = create_tween()
+	_fill_tween.tween_property(_bar, "value", _ratio, fill_tween_duration)
+	_set_pulsing(_ratio >= 1.0 or _fever)
+
+
+## A looping Tween instead of per-frame code; it only runs while the pulse is on.
+func _set_pulsing(active: bool) -> void:
+	if _pulse_tween:
+		_pulse_tween.kill()
+	_bar.tint_progress = Color.WHITE
+	if not active:
+		return
+	_pulse_tween = create_tween().set_loops()
+	_pulse_tween.tween_property(_bar, "tint_progress", pulse_tint, pulse_duration)
+	_pulse_tween.tween_property(_bar, "tint_progress", Color.WHITE, pulse_duration)

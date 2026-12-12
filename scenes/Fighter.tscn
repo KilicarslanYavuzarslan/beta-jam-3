@@ -8,10 +8,10 @@
 [ext_resource type="PackedScene" path="res://scenes/EnemySnowball.tscn" id="6_ball"]
 
 [ext_resource type="PackedScene" path="res://scenes/OffscreenSleeper.tscn" id="9_sleeper"]
-[ext_resource type="SpriteFrames" path="res://resources/animations/NpcFrames.tres" id="20_frames"]
+[ext_resource type="SpriteFrames" path="res://resources/animations/PoliceFrames.tres" id="20_frames"]
 [ext_resource type="Script" path="res://scripts/components/character_animator.gd" id="21_anim"]
-[ext_resource type="Texture2D" path="res://resources/animations/NpcDeadLeft.tres" id="22_dead"]
-[ext_resource type="Texture2D" path="res://resources/animations/NpcDeadRight.tres" id="23_dead_right"]
+[ext_resource type="Texture2D" path="res://resources/animations/PoliceDeadHeadLeft.tres" id="22_dead"]
+[ext_resource type="Texture2D" path="res://resources/animations/PoliceDeadHeadRight.tres" id="23_dead_right"]
 [ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/küçük kar topu atış.wav" id="30_throw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
@@ -49,15 +49,15 @@ color = Color(0.95, 0.55, 0.2, 0)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Body"]
 texture_filter = 1
-self_modulate = Color(1, 0.72, 0.5, 1)
 position = Vector2(8, 32)
 sprite_frames = ExtResource("20_frames")
 animation = &"idle_right"
 autoplay = "idle_right"
 centered = false
-offset = Vector2(-16, -32)
+offset = Vector2(-16, -33)
 
 [node name="SnowAngelMark" type="ColorRect" parent="."]
+z_index = -5
 offset_left = -12.0
 offset_top = -12.0
 offset_right = 12.0
@@ -156,3 +156,4 @@ max_distance = 500.0
 [connection signal="body_exited" from="GiveUpArea" to="." method="_on_give_up_area_body_exited"]
 [connection signal="timeout" from="CharacterAnimator/UpdateTimer" to="CharacterAnimator" method="_on_update_timer_timeout"]
 [connection signal="health_depleted" from="Health" to="CharacterAnimator" method="stop"]
+[connection signal="animation_finished" from="Body/Sprite" to="CharacterAnimator" method="_on_sprite_animation_finished"]

@@ -6,6 +6,7 @@ extends Node
 ## (set `aim`). The player also plays a charge pose while holding the throw
 ## button and a throw animation when a snowball leaves (set `ammo` and
 ## `thrower`; the sprite frames then need charge_* and throw_* animations).
+## Fighters call begin_windup(), end_windup() and play_throw() instead.
 
 const MOVING_SPEED := 5.0
 ## After a hit the facing is kept for this many update ticks, so a knockback
@@ -74,6 +75,21 @@ func _on_update_timer_timeout() -> void:
 ## Look toward a horizontal direction (used by fighters facing their target).
 func face_toward(horizontal_direction: float) -> void:
 	_facing_right = horizontal_direction > 0.0
+
+
+## A fighter raises its snowball: hold the wind-up pose.
+func begin_windup() -> void:
+	_charging = true
+	sprite.play(&"charge_" + _side())
+
+
+func end_windup() -> void:
+	_charging = false
+
+
+func play_throw() -> void:
+	_throwing = true
+	sprite.play(&"throw_" + _side())
 
 
 func _side() -> String:

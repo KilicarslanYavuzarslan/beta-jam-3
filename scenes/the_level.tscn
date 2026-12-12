@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" path="res://scenes/GameCamera.tscn" id="3_cam"]
 [ext_resource type="PackedScene" path="res://scenes/ui/AmmoTray.tscn" id="4_tray"]
 [ext_resource type="PackedScene" path="res://scenes/Wall.tscn" id="6_wall"]
-[ext_resource type="PackedScene" path="res://scenes/ui/RemainingCounter.tscn" id="7_counter"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ComboBar.tscn" id="8_combobar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SnowFeverConfetti.tscn" id="9_confetti"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LevelClearScreen.tscn" id="10_clear"]
@@ -27,6 +26,7 @@
 texture_filter = 1
 
 [node name="StreetFloor" type="ColorRect" parent="." unique_id=1315771085]
+z_index = -30
 offset_top = -100.0
 offset_right = 2400.0
 offset_bottom = 100.0
@@ -34,10 +34,12 @@ mouse_filter = 2
 color = Color(0.32, 0.32, 0.36, 1)
 
 [node name="MapBoş" type="Sprite2D" parent="." unique_id=344164955]
+z_index = -20
 position = Vector2(237, -35)
 texture = ExtResource("22_l0l8c")
 
 [node name="Binalar" type="Sprite2D" parent="." unique_id=484104745]
+z_index = -10
 position = Vector2(239, -55)
 texture = ExtResource("19_mpy61")
 
@@ -95,14 +97,12 @@ position = Vector2(120, 0)
 
 [node name="GameCamera" parent="." unique_id=259181247 node_paths=PackedStringArray("target") instance=ExtResource("3_cam")]
 target = NodePath("../Player")
-world_bounds = Rect2i(0, -180, 2400, 360)
+world_bounds = Rect2i(0, -171, 2400, 272)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1664602087]
 
 [node name="AmmoTray" parent="HUD" unique_id=1909130659 node_paths=PackedStringArray("ammo") instance=ExtResource("4_tray")]
 ammo = NodePath("../../Player/Ammo")
-
-[node name="RemainingCounter" parent="HUD" unique_id=158419939 instance=ExtResource("7_counter")]
 
 [node name="ComboBar" parent="HUD" unique_id=730973952 instance=ExtResource("8_combobar")]
 

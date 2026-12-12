@@ -25,7 +25,9 @@ extends Camera2D
 		zoom = Vector2.ONE * zoom_level
 ## Mouse wheel limits. Zooming out shows more of the map, so keep the
 ## minimum modest: it is a gameplay advantage, not just a visual option.
-@export_range(1, 8, 1) var min_zoom_level: int = 3
+## At 4 the view (270 world px tall) still fits inside the 272 px map height;
+## zooming out further would show the empty space around the map.
+@export_range(1, 8, 1) var min_zoom_level: int = 4
 @export_range(1, 8, 1) var max_zoom_level: int = 6
 
 @export_group("Bounds")
