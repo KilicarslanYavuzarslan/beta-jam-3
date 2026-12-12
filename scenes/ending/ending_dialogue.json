@@ -4,7 +4,13 @@
 		"subtitle": ""
 	},
 	"lines": [
-		{ "speaker": "Oyuncu", "text": "Hayır, biz kartopu oynamıyorduk." },
-		{ "speaker": "Doktor", "text": "Artık hatırlıyorsun." }
+		{
+			"speaker": { "tr": "Oyuncu", "en": "Player" },
+			"text": { "tr": "Hayır, biz kartopu oynamıyorduk.", "en": "No, we weren't having a snowball fight." }
+		},
+		{
+			"speaker": { "tr": "Doktor", "en": "Doctor" },
+			"text": { "tr": "Artık hatırlıyorsun.", "en": "Now you remember." }
+		}
 	]
 }

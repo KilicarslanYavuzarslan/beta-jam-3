@@ -3,7 +3,7 @@ extends Control
 ## Akış: siyahtan açılış -> VN diyalog(lar)ı -> siyaha kararma -> "Oyun Başlıyor" -> ana oyun.
 ## Start menüsünden geçiş:
 ##     get_tree().change_scene_to_file("res://scenes/intro/Intro.tscn")
-## Metinler: res://scenes/intro/intro_dialogue.json
+## Metinler: res://scenes/intro/intro_dialogue.json (her metin "tr" ve "en" olarak; LanguageManager seçer)
 ## Diyalog kutusu, bitiş sahnesindeki bileşenin (res://scenes/ending/DialogueBox.tscn) bir örneğidir;
 ## o dosya değiştirilmeden yalnızca kullanılır.
 
@@ -43,6 +43,7 @@ func _ready() -> void:
 	_dialogue_box.modulate.a = 0.0
 	_fade.visible = true
 	_fade.modulate.a = 1.0
+	LanguageManager.language_changed.connect(_on_language_changed)
 
 	_state = State.FADING_IN
 	_active_tween = create_tween().set_parallel()
@@ -76,8 +77,20 @@ func _show_next_line() -> void:
 	if _line_index >= _lines.size():
 		_start_transition()
 		return
+	_show_current_line()
+
+
+## Şu anki satırı aktif dilde gösterir (harf harf yazılarak).
+func _show_current_line() -> void:
 	var line: Dictionary = _lines[_line_index]
-	_dialogue_box.show_line(line["speaker"], line["text"])
+	_dialogue_box.show_line(LanguageManager.pick(line["speaker"]), LanguageManager.pick(line["text"]))
+
+
+## Dil değişirse ekrandaki satır yeni dilde, tamamlanmış olarak yeniden gösterilir.
+func _on_language_changed(_language: String) -> void:
+	if _state == State.DIALOGUE and _line_index >= 0 and _line_index < _lines.size():
+		_show_current_line()
+		_dialogue_box.complete_line()
 
 
 func _start_transition() -> void:
@@ -129,9 +142,10 @@ static func _parse_lines(data: Dictionary) -> Array[Dictionary]:
 	for entry: Variant in raw_lines:
 		if not entry is Dictionary:
 			continue
+		# Değerler düz metin ya da {"tr": "...", "en": "..."} olabilir; dil gösterirken seçilir.
 		result.append({
-			"speaker": str(entry.get("speaker", "")),
-			"text": str(entry.get("text", "")),
+			"speaker": entry.get("speaker", ""),
+			"text": entry.get("text", ""),
 		})
 	return result
 

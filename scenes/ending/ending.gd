@@ -3,7 +3,7 @@ extends Control
 ## Akış: siyahtan açılış -> giriş yazısı -> VN diyalogları -> siyaha kararma -> "Oyun Bitti".
 ## Ana oyundan geçiş:
 ##     get_tree().change_scene_to_file("res://scenes/ending/Ending.tscn")
-## Metinler: res://scenes/ending/ending_dialogue.json
+## Metinler: res://scenes/ending/ending_dialogue.json (her metin "tr" ve "en" olarak; LanguageManager seçer)
 ## Arka plan: "Background" (TextureRect, Keep Aspect Covered, Nearest filtre) ekranı tam kaplar.
 ## Giriş yazısı: JSON'da "intro" başlığı ve alt yazısı boşsa giriş ekranı atlanır.
 
@@ -55,6 +55,7 @@ func _ready() -> void:
 	_fade.modulate.a = 1.0
 	_intro_timer.one_shot = true
 	_intro_timer.timeout.connect(_end_intro)
+	LanguageManager.language_changed.connect(_on_language_changed)
 
 	_state = State.FADING_IN
 	_active_tween = create_tween()
@@ -131,8 +132,20 @@ func _show_next_line() -> void:
 	if _line_index >= _lines.size():
 		_start_ending()
 		return
+	_show_current_line()
+
+
+## Şu anki satırı aktif dilde gösterir (harf harf yazılarak).
+func _show_current_line() -> void:
 	var line: Dictionary = _lines[_line_index]
-	_dialogue_box.show_line(line["speaker"], line["text"])
+	_dialogue_box.show_line(LanguageManager.pick(line["speaker"]), LanguageManager.pick(line["text"]))
+
+
+## Dil değişirse ekrandaki satır yeni dilde, tamamlanmış olarak yeniden gösterilir.
+func _on_language_changed(_language: String) -> void:
+	if _state == State.DIALOGUE and _line_index >= 0 and _line_index < _lines.size():
+		_show_current_line()
+		_dialogue_box.complete_line()
 
 
 func _start_ending() -> void:
@@ -168,8 +181,8 @@ func _setup_intro(data: Dictionary) -> void:
 	var intro: Variant = data.get("intro", {})
 	if not intro is Dictionary:
 		intro = {}
-	_intro_title.text = str(intro.get("title", ""))
-	_intro_subtitle.text = str(intro.get("subtitle", ""))
+	_intro_title.text = LanguageManager.pick(intro.get("title", ""))
+	_intro_subtitle.text = LanguageManager.pick(intro.get("subtitle", ""))
 	_intro_subtitle.visible = not _intro_subtitle.text.is_empty()
 
 
@@ -192,9 +205,10 @@ static func _parse_lines(data: Dictionary) -> Array[Dictionary]:
 	for entry: Variant in raw_lines:
 		if not entry is Dictionary:
 			continue
+		# Değerler düz metin ya da {"tr": "...", "en": "..."} olabilir; dil gösterirken seçilir.
 		result.append({
-			"speaker": str(entry.get("speaker", "")),
-			"text": str(entry.get("text", "")),
+			"speaker": entry.get("speaker", ""),
+			"text": entry.get("text", ""),
 		})
 	return result
 

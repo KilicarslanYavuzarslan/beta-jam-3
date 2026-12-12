@@ -1,5 +1,11 @@
 {
 	"lines": [
-		{ "speaker": "Oyuncu", "text": "Evet... Herkese kar topu atıyorduk, kardeşim de yanımdaydı." }
+		{
+			"speaker": { "tr": "Oyuncu", "en": "Player" },
+			"text": {
+				"tr": "Evet... Herkese kar topu atıyorduk, kardeşim de yanımdaydı.",
+				"en": "Yes... We were throwing snowballs at everyone, and my little sister was right beside me."
+			}
+		}
 	]
 }

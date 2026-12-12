@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://ckxbg7mg5e1rs" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Berra Çalışkan.png" id="name_berra"]
 [ext_resource type="Texture2D" uid="uid://bdj36g60nmv00" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Yelliz Irmak Atabay.png" id="name_yelliz"]
 [ext_resource type="Texture2D" uid="uid://d2jq4s6ixdjyw" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Kılıçaslan Yavuzaslan.png" id="name_kilic"]
+[ext_resource type="PackedScene" path="res://scenes/settings/SettingsMenu.tscn" id="20_settings"]
 
 
 [node name="MainMenu" type="Control" unique_id=1276052842]
@@ -379,6 +380,9 @@ stream = ExtResource("6_click")
 [node name="StartDelay" type="Timer" parent="." unique_id=1166037021]
 wait_time = 0.25
 one_shot = true
+
+[node name="SettingsMenu" parent="." instance=ExtResource("20_settings")]
+layout_mode = 1
 
 [connection signal="button_down" from="MenuBox/Buttons/Row/StartButton" to="MenuBox/Buttons/Row/StartButton" method="_on_button_down"]
 [connection signal="button_up" from="MenuBox/Buttons/Row/StartButton" to="MenuBox/Buttons/Row/StartButton" method="_on_button_up"]

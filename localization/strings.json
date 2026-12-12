@@ -1,0 +1,103 @@
+{
+	"_readme": "Metin çevirileri ve dile göre değişen görseller. 'strings' anahtarları sahnelerdeki metnin kendisidir: bir Label/Button metni bir anahtarla birebir aynıysa otomatik çevrilir. 'textures' içindeki orijinal (İngilizce) görsel, dil Türkçe olunca 'tr' görseliyle değiştirilir.",
+	"strings": {
+		"SNOWBALL DECEPTION": {
+			"tr": "SNOWBALL DECEPTION",
+			"en": "SNOWBALL DECEPTION"
+		},
+		"SETTINGS": {
+			"tr": "AYARLAR",
+			"en": "SETTINGS"
+		},
+		"LANGUAGE": {
+			"tr": "DİL",
+			"en": "LANGUAGE"
+		},
+		"BACK": {
+			"tr": "GERİ",
+			"en": "BACK"
+		},
+		"KAYBETTİN": {
+			"tr": "KAYBETTİN",
+			"en": "YOU LOST"
+		},
+		"TEKRAR DENE": {
+			"tr": "TEKRAR DENE",
+			"en": "TRY AGAIN"
+		},
+		"(R) to reload": {
+			"tr": "(R) yeniden doldur",
+			"en": "(R) to reload"
+		},
+		"CHOOSE A CARD": {
+			"tr": "BİR KART SEÇ",
+			"en": "CHOOSE A CARD"
+		},
+		"click to continue  >": {
+			"tr": "devam etmek için tıkla  >",
+			"en": "click to continue  >"
+		}
+	},
+	"textures": [
+		{
+			"name": "Start butonu",
+			"original": "uid://bqa6f1k5dooq4",
+			"tr": "res://assets/ui/tr/basla.png"
+		},
+		{
+			"name": "Credits butonu",
+			"original": "uid://dfibujckkw2va",
+			"tr": "res://assets/ui/tr/emegi_gecenler.png"
+		},
+		{
+			"name": "Exit butonu",
+			"original": "uid://cv1oymgx3bqp6",
+			"tr": "res://assets/ui/tr/cikis.png"
+		},
+		{
+			"name": "Credits: Game Director",
+			"original": "uid://bxn2sihq46qg2",
+			"tr": "res://assets/ui/tr/credits/oyun_yonetmeni.png"
+		},
+		{
+			"name": "Credits: Producer",
+			"original": "uid://cumk8lveu4qgc",
+			"tr": "res://assets/ui/tr/credits/yapimci.png"
+		},
+		{
+			"name": "Credits: Narrative Designer",
+			"original": "uid://buxyn5y85the5",
+			"tr": "res://assets/ui/tr/credits/anlati_tasarimcisi.png"
+		},
+		{
+			"name": "Credits: Concept Artist",
+			"original": "uid://dorwnqgoeg3dy",
+			"tr": "res://assets/ui/tr/credits/konsept_sanatcisi.png"
+		},
+		{
+			"name": "Credits: 2D Artists",
+			"original": "uid://c7ghe5enoomr6",
+			"tr": "res://assets/ui/tr/credits/2d_sanatcilar.png"
+		},
+		{
+			"name": "Credits: UI/UX Designer",
+			"original": "uid://6ifbj1taibfo",
+			"tr": "res://assets/ui/tr/credits/ui_ux_tasarimcisi.png"
+		},
+		{
+			"name": "Credits: Programmers",
+			"original": "uid://b25w5er2qjasi",
+			"tr": "res://assets/ui/tr/credits/programcilar.png"
+		},
+		{
+			"name": "Credits: Audio Director",
+			"original": "uid://bpruimvco120b",
+			"tr": "res://assets/ui/tr/credits/ses_yonetmeni.png"
+		},
+		{
+			"name": "Kart: +4 SHOT",
+			"original": "uid://2h5hgk71kc1u",
+			"tr": "res://assets/ui/tr/cards/cephane_karti_tr.png"
+		}
+	]
+}
