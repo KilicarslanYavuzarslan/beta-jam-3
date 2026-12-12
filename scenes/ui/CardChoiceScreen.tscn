@@ -5,6 +5,8 @@
 [ext_resource type="Resource" path="res://resources/cards/AmmoCard.tres" id="3_ammo"]
 [ext_resource type="Resource" path="res://resources/cards/MoveSpeedCard.tres" id="4_move"]
 [ext_resource type="Resource" path="res://resources/cards/BallSpeedCard.tres" id="5_ball"]
+[ext_resource type="Resource" path="res://resources/cards/CardTexts_English.tres" id="6_en"]
+[ext_resource type="Resource" path="res://resources/cards/CardTexts_Turkish.tres" id="7_tr"]
 
 [node name="CardChoiceScreen" type="Control"]
 process_mode = 3
@@ -18,6 +20,7 @@ grow_vertical = 2
 script = ExtResource("1_screen")
 cards = Array[Resource]([ExtResource("3_ammo"), ExtResource("4_move"), ExtResource("5_ball")])
 card_view_scene = ExtResource("2_view")
+text_sets = Array[Resource]([ExtResource("6_en"), ExtResource("7_tr")])
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 1

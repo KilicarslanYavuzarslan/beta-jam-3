@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://whyshdxh7shq"]
 
 [ext_resource type="PackedScene" uid="uid://ckvpu8c3i5lix" path="res://scenes/Player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://scenes/DebugGrid.tscn" id="2_grid"]
 [ext_resource type="PackedScene" path="res://scenes/GameCamera.tscn" id="3_cam"]
 [ext_resource type="PackedScene" uid="uid://dde1blrhcid7o" path="res://scenes/ui/AmmoTray.tscn" id="4_tray"]
 [ext_resource type="Texture2D" uid="uid://buhtiw2uad3ji" path="res://Art/new1/buildings/ışıksız binalar.png" id="4_uyjlw"]
@@ -34,6 +33,8 @@
 [ext_resource type="Resource" path="res://resources/props/BushProp.tres" id="93_bush"]
 [ext_resource type="Resource" path="res://resources/props/StumpProp.tres" id="93_stump"]
 [ext_resource type="Resource" path="res://resources/props/TreeDecoratedProp.tres" id="93_treedeco"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/UltimateHint.tscn" id="45_ult"]
 
 [node name="TheLevel" type="Node2D" unique_id=548905371]
 texture_filter = 1
@@ -108,7 +109,6 @@ z_index = -10
 position = Vector2(2637, -35)
 texture = ExtResource("4_uyjlw")
 
-[node name="DebugGrid" parent="." unique_id=750460620 instance=ExtResource("2_grid")]
 half_extent = 2432
 
 [node name="BuildingsTop" parent="." unique_id=995412406 instance=ExtResource("6_wall")]
@@ -179,6 +179,8 @@ ammo = NodePath("../../Player/Ammo")
 ammo = NodePath("../../Player/Ammo")
 
 [node name="GateHint" parent="HUD" unique_id=2021864884 instance=ExtResource("44_gatehint")]
+
+[node name="UltimateHint" parent="HUD" instance=ExtResource("45_ult")]
 
 [node name="ComboBar" parent="HUD" unique_id=730973952 instance=ExtResource("8_combobar")]
 

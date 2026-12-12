@@ -18,10 +18,13 @@ var rest_rotation: float
 var _hover_tween: Tween
 var _locked: bool = false
 
+@onready var _description: Label = $Description
 
-func setup(card_data: CardData) -> void:
+
+func setup(card_data: CardData, description: String) -> void:
 	card = card_data
 	texture = card.picture
+	_description.text = description
 
 
 ## Hover and clicks stop once a card is picked.

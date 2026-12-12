@@ -15,6 +15,10 @@ const OFFSCREEN_DROP := 700.0
 
 @export var cards: Array[CardData] = []
 @export var card_view_scene: PackedScene
+## Explanation texts, one set per language. The set matching the language
+## chosen in the settings (LanguageManager) is used; the first set is the
+## fallback.
+@export var text_sets: Array[CardTextSet] = []
 
 var _views: Array[CardView] = []
 ## Cards already taken: later offers only show the others.
@@ -52,7 +56,7 @@ func _deal_cards() -> void:
 	for i in _offer.size():
 		var view: CardView = card_view_scene.instantiate()
 		_card_row.add_child(view)
-		view.setup(_offer[i])
+		view.setup(_offer[i], _current_texts().text_for(_offer[i].buff))
 		var offset := i - (_offer.size() - 1) * 0.5
 		view.rest_position = centre + Vector2(offset * SPACING, absf(offset) * FAN_DROP) - CARD_SIZE * 0.5
 		view.rest_rotation = offset * FAN_TILT
@@ -63,6 +67,13 @@ func _deal_cards() -> void:
 		var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tween.tween_property(view, "position", view.rest_position, DEAL_DURATION).set_delay(i * DEAL_STAGGER)
 		tween.tween_property(view, "rotation", view.rest_rotation, DEAL_DURATION).set_delay(i * DEAL_STAGGER)
+
+
+func _current_texts() -> CardTextSet:
+	for text_set in text_sets:
+		if text_set.locale == LanguageManager.language:
+			return text_set
+	return text_sets[0]
 
 
 func _on_card_chosen(card: CardData) -> void:

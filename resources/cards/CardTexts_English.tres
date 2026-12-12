@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CardTextSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/card_text_set.gd" id="1_set"]
+
+[resource]
+script = ExtResource("1_set")
+locale = "en"
+more_ammo = "22"
+move_speed = "22"
+ball_speed = "22"

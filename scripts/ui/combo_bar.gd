@@ -15,8 +15,6 @@ var _fill_tween: Tween
 var _pulse_tween: Tween
 
 @onready var _bar: TextureProgressBar = $Bar
-@onready var _ultimate_icon: Control = $UltimateIcon
-@onready var _ultimate_key: Control = $UltimateKey
 
 
 func _ready() -> void:
@@ -43,9 +41,6 @@ func _refresh() -> void:
 	_fill_tween = create_tween()
 	_fill_tween.tween_property(_bar, "value", _ratio, fill_tween_duration)
 	_set_pulsing(_ratio >= 1.0 or _fever)
-	# The right-click hint only shows while the ultimate can be cast.
-	_ultimate_icon.visible = _ratio >= 1.0
-	_ultimate_key.visible = _ratio >= 1.0
 
 
 ## A looping Tween instead of per-frame code; it only runs while the pulse is on.
