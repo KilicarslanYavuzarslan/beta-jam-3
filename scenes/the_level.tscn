@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" path="res://scenes/Wall.tscn" id="6_wall"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ComboBar.tscn" id="8_combobar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SnowFeverConfetti.tscn" id="9_confetti"]
-[ext_resource type="PackedScene" path="res://scenes/ui/LevelClearScreen.tscn" id="10_clear"]
 [ext_resource type="PackedScene" uid="uid://c5fdkpidygu4c" path="res://scenes/Civilian.tscn" id="11_civilian"]
 [ext_resource type="PackedScene" path="res://scenes/systems/ComboManager.tscn" id="12_combo"]
 [ext_resource type="Script" uid="uid://c6pcrsh4qr5n" path="res://scripts/systems/hit_feel_manager.gd" id="13_feel"]
@@ -40,7 +39,7 @@ texture_filter = 1
 [node name="StreetFloor" type="ColorRect" parent="." unique_id=1315771085]
 z_index = -30
 offset_top = -100.0
-offset_right = 2400.0
+offset_right = 2880.0
 offset_bottom = 100.0
 mouse_filter = 2
 color = Color(0.32, 0.32, 0.36, 1)
@@ -95,6 +94,16 @@ texture = ExtResource("30_map")
 [node name="Buildings4" type="Sprite2D" parent="Street" unique_id=1024134239]
 z_index = -10
 position = Vector2(2157, -35)
+texture = ExtResource("32_police")
+
+[node name="Road5" type="Sprite2D" parent="Street"]
+z_index = -20
+position = Vector2(2637, -35)
+texture = ExtResource("30_map")
+
+[node name="Buildings5" type="Sprite2D" parent="Street"]
+z_index = -10
+position = Vector2(2637, -35)
 texture = ExtResource("4_uyjlw")
 
 [node name="DebugGrid" parent="." unique_id=750460620 instance=ExtResource("2_grid")]
@@ -103,12 +112,12 @@ half_extent = 2432
 [node name="BuildingsTop" parent="." unique_id=995412406 instance=ExtResource("6_wall")]
 visible = false
 position = Vector2(0, -180)
-size = Vector2(2400, 80)
+size = Vector2(2880, 80)
 
 [node name="BuildingsBottom" parent="." unique_id=864245282 instance=ExtResource("6_wall")]
 visible = false
 position = Vector2(0, 116)
-size = Vector2(2400, 64)
+size = Vector2(2880, 64)
 
 [node name="EndCapLeft" parent="." unique_id=1516735079 instance=ExtResource("6_wall")]
 visible = false
@@ -117,33 +126,39 @@ size = Vector2(16, 360)
 
 [node name="EndCapRight" parent="." unique_id=1537132450 instance=ExtResource("6_wall")]
 visible = false
-position = Vector2(2400, -180)
+position = Vector2(2880, -180)
 size = Vector2(16, 360)
 
 [node name="CivilianBarrierTop" parent="." unique_id=212610572 instance=ExtResource("6_wall")]
 visible = false
 position = Vector2(0, -100)
 collision_layer = 64
-size = Vector2(2400, 32)
+size = Vector2(2880, 32)
 
 [node name="CivilianBarrierBottom" parent="." unique_id=1957208044 instance=ExtResource("6_wall")]
 visible = false
 position = Vector2(0, 100)
 collision_layer = 64
-size = Vector2(2400, 16)
+size = Vector2(2880, 16)
 
 [node name="PlayerBarrierBottom" parent="." unique_id=216162262 instance=ExtResource("6_wall")]
 visible = false
 position = Vector2(0, 100)
 collision_layer = 128
-size = Vector2(2400, 16)
+size = Vector2(2880, 16)
+
+[node name="PlayerBarrierTop" parent="." instance=ExtResource("6_wall")]
+visible = false
+position = Vector2(0, -104)
+collision_layer = 128
+size = Vector2(2880, 32)
 
 [node name="Player" parent="." unique_id=1473728377 instance=ExtResource("1_player")]
 position = Vector2(120, 0)
 
 [node name="GameCamera" parent="." unique_id=259181247 node_paths=PackedStringArray("target") instance=ExtResource("3_cam")]
 target = NodePath("../Player")
-world_bounds = Rect2i(0, -171, 2400, 272)
+world_bounds = Rect2i(0, -171, 2880, 272)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1664602087]
 
@@ -158,8 +173,6 @@ offset_top = -243.0
 offset_right = -21.0
 offset_bottom = -243.0
 
-[node name="LevelClearScreen" parent="HUD" unique_id=1112207174 instance=ExtResource("10_clear")]
-
 [node name="HealthDisplay" parent="HUD" unique_id=1669261489 instance=ExtResource("18_health")]
 
 [node name="CardChoiceScreen" parent="HUD" instance=ExtResource("40_cards")]
@@ -173,7 +186,8 @@ script = ExtResource("13_feel")
 feel = ExtResource("14_feelres")
 camera = NodePath("../GameCamera")
 
-[node name="PoliceProgress" type="Node" parent="."]
+[node name="PoliceProgress" type="Node" parent="." node_paths=PackedStringArray("police")]
+police = NodePath("../Police")
 script = ExtResource("41_police")
 
 [node name="LevelProgress" type="Node" parent="." unique_id=1145195221]
@@ -182,6 +196,8 @@ script = ExtResource("15_progress")
 [node name="Civilians" type="Node2D" parent="."]
 
 [node name="Police" type="Node2D" parent="."]
+
+[node name="Police2" type="Node2D" parent="."]
 
 [node name="Civilian1" parent="Civilians" unique_id=292890180 instance=ExtResource("11_civilian")]
 position = Vector2(300, -40)
@@ -246,6 +262,30 @@ position = Vector2(1140, 30)
 
 [node name="Fighter5" parent="Police" unique_id=1258669768 instance=ExtResource("16_fighter")]
 position = Vector2(1180, -20)
+
+[node name="Civilian16" parent="Civilians" instance=ExtResource("11_civilian")]
+position = Vector2(2450, -35)
+
+[node name="Civilian17" parent="Civilians" instance=ExtResource("11_civilian")]
+position = Vector2(2580, 40)
+
+[node name="Civilian18" parent="Civilians" instance=ExtResource("11_civilian")]
+position = Vector2(2700, -10)
+
+[node name="Fighter6" parent="Police2" instance=ExtResource("16_fighter")]
+position = Vector2(2040, -40)
+
+[node name="Fighter7" parent="Police2" instance=ExtResource("16_fighter")]
+position = Vector2(2090, 10)
+
+[node name="Fighter8" parent="Police2" instance=ExtResource("16_fighter")]
+position = Vector2(2140, -52)
+
+[node name="Fighter9" parent="Police2" instance=ExtResource("16_fighter")]
+position = Vector2(2180, 30)
+
+[node name="Fighter10" parent="Police2" instance=ExtResource("16_fighter")]
+position = Vector2(2220, -20)
 
 [node name="Props" type="Node2D" parent="." unique_id=59632953]
 
@@ -317,13 +357,6 @@ data = ExtResource("93_treedeco")
 position = Vector2(1833, -48)
 data = ExtResource("93_bush")
 
-[node name="Tree10" parent="Props" unique_id=57009521 instance=ExtResource("92_prop")]
-position = Vector2(2039, -52)
-
-[node name="Bush10" parent="Props" unique_id=2075645451 instance=ExtResource("92_prop")]
-position = Vector2(2037, -51)
-data = ExtResource("93_bush")
-
 [node name="Bench1" parent="Props" unique_id=360584309 instance=ExtResource("92_prop")]
 position = Vector2(40, 92)
 data = ExtResource("93_bench")
@@ -373,7 +406,7 @@ position = Vector2(2132, 89)
 data = ExtResource("93_bench")
 
 [node name="Sister" parent="." unique_id=133116694 instance=ExtResource("33_sister")]
-position = Vector2(2350, 10)
+position = Vector2(2830, 10)
 
 [node name="LevelEnding" type="Node" parent="." unique_id=741964158]
 script = ExtResource("34_ending")
@@ -381,6 +414,41 @@ ending_scene = "res://scenes/story/Ending.tscn"
 
 [node name="Timer" type="Timer" parent="LevelEnding" unique_id=1932068928]
 one_shot = true
+
+[node name="NTree1" parent="Props" instance=ExtResource("92_prop")]
+position = Vector2(2270, -48)
+data = ExtResource("93_treedeco")
+
+[node name="NBush1" parent="Props" instance=ExtResource("92_prop")]
+position = Vector2(2267, -47)
+data = ExtResource("93_bush")
+
+[node name="NTree2" parent="Props" instance=ExtResource("92_prop")]
+position = Vector2(2487, -52)
+data = ExtResource("93_treedeco")
+
+[node name="NBush2" parent="Props" instance=ExtResource("92_prop")]
+position = Vector2(2484, -51)
+data = ExtResource("93_bush")
+
+[node name="NTree3" parent="Props" instance=ExtResource("92_prop")]
+position = Vector2(2668, -52)
+
+[node name="NBush3" parent="Props" instance=ExtResource("92_prop")]
+position = Vector2(2665, -51)
+data = ExtResource("93_bush")
+
+[node name="NBBush1" parent="Props" instance=ExtResource("92_prop")]
+position = Vector2(2260, 89)
+data = ExtResource("93_bush")
+
+[node name="NBBush2" parent="Props" instance=ExtResource("92_prop")]
+position = Vector2(2441, 90)
+data = ExtResource("93_bush")
+
+[node name="NBench3" parent="Props" instance=ExtResource("92_prop")]
+position = Vector2(2664, 87)
+data = ExtResource("93_bench")
 
 [node name="AimCursor" type="Node" parent="." unique_id=1320693097]
 script = ExtResource("90_aimcursor")
