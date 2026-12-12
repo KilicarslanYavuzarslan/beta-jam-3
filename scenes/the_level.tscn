@@ -24,6 +24,9 @@
 [ext_resource type="Script" uid="uid://v2oymsc3om87" path="res://scripts/systems/level_ending.gd" id="34_ending"]
 [ext_resource type="PackedScene" path="res://scenes/ui/CardChoiceScreen.tscn" id="40_cards"]
 [ext_resource type="Script" uid="uid://c1bv0em1bddea" path="res://scripts/systems/police_progress.gd" id="41_police"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ReloadHint.tscn" id="42_hint"]
+[ext_resource type="PackedScene" path="res://scenes/PoliceGate.tscn" id="43_gate"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GateHint.tscn" id="44_gatehint"]
 [ext_resource type="Script" uid="uid://dxw6wgjm3r4ks" path="res://scripts/ui/aim_cursor.gd" id="90_aimcursor"]
 [ext_resource type="Texture2D" uid="uid://haeomodrssp0" path="res://resources/ui/aim_dot.png" id="91_aimdot"]
 [ext_resource type="PackedScene" path="res://scenes/Prop.tscn" id="92_prop"]
@@ -31,12 +34,6 @@
 [ext_resource type="Resource" path="res://resources/props/BushProp.tres" id="93_bush"]
 [ext_resource type="Resource" path="res://resources/props/StumpProp.tres" id="93_stump"]
 [ext_resource type="Resource" path="res://resources/props/TreeDecoratedProp.tres" id="93_treedeco"]
-
-[ext_resource type="PackedScene" path="res://scenes/ui/ReloadHint.tscn" id="42_hint"]
-
-[ext_resource type="PackedScene" path="res://scenes/PoliceGate.tscn" id="43_gate"]
-
-[ext_resource type="PackedScene" path="res://scenes/ui/GateHint.tscn" id="44_gatehint"]
 
 [node name="TheLevel" type="Node2D" unique_id=548905371]
 texture_filter = 1
@@ -158,11 +155,11 @@ position = Vector2(0, -104)
 collision_layer = 128
 size = Vector2(2880, 32)
 
-[node name="PoliceGate1" parent="." node_paths=PackedStringArray("police") instance=ExtResource("43_gate")]
+[node name="PoliceGate1" parent="." unique_id=1829136291 node_paths=PackedStringArray("police") instance=ExtResource("43_gate")]
 position = Vector2(1200, -104)
 police = NodePath("../Police")
 
-[node name="PoliceGate2" parent="." node_paths=PackedStringArray("police") instance=ExtResource("43_gate")]
+[node name="PoliceGate2" parent="." unique_id=1297844442 node_paths=PackedStringArray("police") instance=ExtResource("43_gate")]
 position = Vector2(2160, -104)
 police = NodePath("../Police2")
 
@@ -178,10 +175,10 @@ world_bounds = Rect2i(0, -171, 2880, 272)
 [node name="AmmoTray" parent="HUD" unique_id=1909130659 node_paths=PackedStringArray("ammo") instance=ExtResource("4_tray")]
 ammo = NodePath("../../Player/Ammo")
 
-[node name="ReloadHint" parent="HUD" node_paths=PackedStringArray("ammo") instance=ExtResource("42_hint")]
+[node name="ReloadHint" parent="HUD" unique_id=837174119 node_paths=PackedStringArray("ammo") instance=ExtResource("42_hint")]
 ammo = NodePath("../../Player/Ammo")
 
-[node name="GateHint" parent="HUD" instance=ExtResource("44_gatehint")]
+[node name="GateHint" parent="HUD" unique_id=2021864884 instance=ExtResource("44_gatehint")]
 
 [node name="ComboBar" parent="HUD" unique_id=730973952 instance=ExtResource("8_combobar")]
 
@@ -208,9 +205,9 @@ camera = NodePath("../GameCamera")
 script = ExtResource("41_police")
 police = NodePath("../Police")
 
-[node name="PoliceProgress2" type="Node" parent="." node_paths=PackedStringArray("police")]
-police = NodePath("../Police2")
+[node name="PoliceProgress2" type="Node" parent="." unique_id=1182091134 node_paths=PackedStringArray("police")]
 script = ExtResource("41_police")
+police = NodePath("../Police2")
 
 [node name="LevelProgress" type="Node" parent="." unique_id=1145195221]
 script = ExtResource("15_progress")
