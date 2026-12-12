@@ -77,6 +77,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+process_mode = 3
 mouse_filter = 2
 theme = SubResource("Theme_settings")
 script = ExtResource("1_settings")
@@ -176,9 +177,25 @@ custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2
 
+[node name="ExitToMenuButton" type="Button" parent="Panel/Center/Box/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "EXIT TO MAIN MENU"
+
+[node name="ExitGameButton" type="Button" parent="Panel/Center/Box/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "EXIT GAME"
+
 [node name="BackButton" type="Button" parent="Panel/Center/Box/VBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 0)
+custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "BACK"

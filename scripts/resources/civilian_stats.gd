@@ -25,6 +25,16 @@ extends Resource
 ## A fleeing civilian calms down once the player is farther than this.
 @export var safe_distance: float = 190.0
 
+@export_group("Panic")
+## A snowball landing or hitting something closer than this makes a civilian panic.
+@export var hearing_range: float = 170.0
+## Speed while running away in panic.
+@export var panic_speed: float = 115.0
+## Seconds of panic before the civilian is gone (it also leaves as soon as it is off screen).
+@export var panic_duration: float = 2.5
+## Fade-out when a panicking civilian leaves the level in view.
+@export var escape_fade_duration: float = 0.5
+
 @export_group("Timers")
 @export var idle_duration_min: float = 0.8
 @export var idle_duration_max: float = 2.0

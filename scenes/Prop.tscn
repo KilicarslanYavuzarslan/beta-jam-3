@@ -4,7 +4,6 @@
 [ext_resource type="Resource" path="res://resources/props/TreeProp.tres" id="2_default"]
 
 [node name="Prop" type="StaticBody2D" groups=["props"]]
-z_index = 1
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("1_prop")

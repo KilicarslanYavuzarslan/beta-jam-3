@@ -22,6 +22,10 @@ signal ultimate_used
 
 # --- Level progress ---
 signal civilian_downed(civilian: Node)
+## A civilian ran away in panic and left the level (counts like a downed one for progress).
+signal civilian_escaped(civilian: Node)
+## A snowball hit something or landed here; civilians within earshot panic.
+signal snowball_noise(at: Vector2)
 ## Civilians still standing (not counting Leo).
 signal remaining_changed(remaining: int)
 signal level_cleared

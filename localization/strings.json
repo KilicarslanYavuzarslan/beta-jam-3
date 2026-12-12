@@ -84,6 +84,14 @@
 		"click to continue  >": {
 			"tr": "devam etmek için tıkla  >",
 			"en": "click to continue  >"
+		},
+		"EXIT TO MAIN MENU": {
+			"tr": "ANA MENÜYE DÖN",
+			"en": "EXIT TO MAIN MENU"
+		},
+		"EXIT GAME": {
+			"tr": "OYUNDAN ÇIK",
+			"en": "EXIT GAME"
 		}
 	},
 	"textures": [

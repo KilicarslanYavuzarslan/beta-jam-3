@@ -6,4 +6,4 @@
 [resource]
 script = ExtResource("1_data")
 texture = ExtResource("2_tex")
-footprint = Vector2(14, 8)
+footprint = Vector2(28, 30)

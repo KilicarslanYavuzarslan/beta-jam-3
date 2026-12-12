@@ -65,6 +65,7 @@ func _land() -> void:
 	await get_tree().physics_frame
 	if not _spent:
 		_spent = true
+		_make_noise()
 		_report_miss()
 		landed.emit(global_position)
 	queue_free()
@@ -76,6 +77,7 @@ func _on_area_entered(area: Area2D) -> void:
 	if _spent:
 		return
 	_spent = true
+	_make_noise()
 	(area as Hurtbox).take_hit(_damage, _direction)
 	queue_free()
 
@@ -91,8 +93,14 @@ func _stop_at_wall() -> void:
 	if _spent:
 		return
 	_spent = true
+	_make_noise()
 	_report_miss()
 	queue_free()
+
+
+## The thud of the snowball: nearby civilians hear it and run away.
+func _make_noise() -> void:
+	Events.snowball_noise.emit(global_position)
 
 
 func _report_miss() -> void:

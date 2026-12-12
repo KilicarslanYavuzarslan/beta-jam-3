@@ -34,8 +34,10 @@
 [ext_resource type="Resource" path="res://resources/props/BushProp.tres" id="93_bush"]
 [ext_resource type="Resource" path="res://resources/props/StumpProp.tres" id="93_stump"]
 [ext_resource type="Resource" path="res://resources/props/TreeDecoratedProp.tres" id="93_treedeco"]
+[ext_resource type="PackedScene" path="res://scenes/settings/SettingsMenu.tscn" id="95_settings"]
 
 [node name="TheLevel" type="Node2D" unique_id=548905371]
+y_sort_enabled = true
 texture_filter = 1
 
 [node name="StreetFloor" type="ColorRect" parent="." unique_id=1315771085]
@@ -193,6 +195,9 @@ offset_bottom = -243.0
 
 [node name="DeathScreen" parent="HUD" unique_id=687798612 instance=ExtResource("19_death")]
 
+[node name="SettingsMenu" parent="HUD" instance=ExtResource("95_settings")]
+in_game = true
+
 [node name="ComboManager" parent="." unique_id=262392299 instance=ExtResource("12_combo")]
 
 [node name="HitFeelManager" type="Node" parent="." unique_id=28681699 node_paths=PackedStringArray("camera")]
@@ -212,6 +217,7 @@ police = NodePath("../Police2")
 script = ExtResource("15_progress")
 
 [node name="Civilians" type="Node2D" parent="." unique_id=170860527]
+y_sort_enabled = true
 
 [node name="Civilian1" parent="Civilians" unique_id=292890180 instance=ExtResource("11_civilian")]
 position = Vector2(300, -40)
@@ -268,6 +274,7 @@ position = Vector2(2580, 40)
 position = Vector2(2700, -10)
 
 [node name="Police" type="Node2D" parent="." unique_id=1280032200]
+y_sort_enabled = true
 
 [node name="Fighter1" parent="Police" unique_id=1841075891 instance=ExtResource("16_fighter")]
 position = Vector2(1000, -40)
@@ -285,6 +292,7 @@ position = Vector2(1140, 30)
 position = Vector2(1180, -20)
 
 [node name="Police2" type="Node2D" parent="." unique_id=1778082231]
+y_sort_enabled = true
 
 [node name="Fighter6" parent="Police2" unique_id=114234653 instance=ExtResource("16_fighter")]
 position = Vector2(2040, -40)
@@ -306,6 +314,7 @@ visible = false
 navigation_polygon = ExtResource("17_nav")
 
 [node name="Props" type="Node2D" parent="." unique_id=59632953]
+y_sort_enabled = true
 
 [node name="Tree1" parent="Props" unique_id=18261670 instance=ExtResource("92_prop")]
 position = Vector2(70, -45)

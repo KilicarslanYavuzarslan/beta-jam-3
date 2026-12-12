@@ -2,9 +2,9 @@
 class_name Prop
 extends StaticBody2D
 ## A collidable street decoration. Pick its look with `data`; place it by its
-## ground point. It draws above the characters (z_index in the scene) so
-## people walk behind trunks and benches. Runs in the editor too, so the
-## picture and collision show while you place it.
+## ground point. Depth comes from Y-sorting in the level: a character below
+## the ground point is drawn in front of the prop, one above it behind.
+## Runs in the editor too, so the picture and collision show while you place it.
 
 @export var data: PropData:
 	set(value):
