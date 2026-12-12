@@ -6,11 +6,31 @@
 	"lines": [
 		{
 			"speaker": { "tr": "Oyuncu", "en": "Player" },
-			"text": { "tr": "Hayır, biz kartopu oynamıyorduk.", "en": "No, we weren't having a snowball fight." }
+			"text": {
+				"tr": "Hayır... Biz kartopu oynamıyorduk...",
+				"en": "No... We weren't playing  snowball fight..."
+			}
 		},
 		{
-			"speaker": { "tr": "Doktor", "en": "Doctor" },
-			"text": { "tr": "Artık hatırlıyorsun.", "en": "Now you remember." }
+			"speaker": { "tr": "Psikolog", "en": "Psychologist" },
+			"text": {
+				"tr": "O gün sokaktaki insanları vurdun. Polisler seni durdurmaya çalıştı. Onlara da ateş ettin.",
+				"en": "That day you shot the people in the street. The police tried to stop you. You shot them too."
+			}
+		},
+		{
+			"speaker": { "tr": "Oyuncu", "en": "Player" },
+			"text": {
+				"tr": "Hayır... Ben...",
+				"en": "No... I..."
+			}
+		},
+		{
+			"speaker": { "tr": "Psikolog", "en": "Psychologist" },
+			"text": {
+				"tr": "Ve sonunda kız kardeşini de vurdun.",
+				"en": "I shot my sister too..."
+			}
 		}
 	]
 }

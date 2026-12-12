@@ -37,6 +37,46 @@
 			"tr": "SAĞ TIK",
 			"en": "RMB"
 		},
+		"HOW TO PLAY": {
+			"tr": "NASIL OYNANIR",
+			"en": "HOW TO PLAY"
+		},
+		"Move": {
+			"tr": "Hareket",
+			"en": "Move"
+		},
+		"Dash": {
+			"tr": "Atılma",
+			"en": "Dash"
+		},
+		"Throw (hold to charge)": {
+			"tr": "Fırlat (basılı tut: güçlü atış)",
+			"en": "Throw (hold to charge)"
+		},
+		"Ultimate (when the bar is full)": {
+			"tr": "Büyük atış (bar dolunca)",
+			"en": "Ultimate (when the bar is full)"
+		},
+		"Reload": {
+			"tr": "Yeniden doldur",
+			"en": "Reload"
+		},
+		"Defeat the police to move on": {
+			"tr": "İlerlemek için polisleri yen",
+			"en": "Defeat the police to move on"
+		},
+		"PRESS ANY KEY TO CONTINUE": {
+			"tr": "DEVAM ETMEK İÇİN BİR TUŞA BAS",
+			"en": "PRESS ANY KEY TO CONTINUE"
+		},
+		"SPACE": {
+			"tr": "BOŞLUK",
+			"en": "SPACE"
+		},
+		"LMB": {
+			"tr": "SOL TIK",
+			"en": "LMB"
+		},
 		"CHOOSE A CARD": {
 			"tr": "BİR KART SEÇ",
 			"en": "CHOOSE A CARD"

@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/how_to_play.gd" id="1_how"]
+[ext_resource type="Texture2D" uid="uid://cyg5r4bh4bqmb" path="res://Art/new1/how to play/orta tuş.png" id="3_medium"]
+[ext_resource type="Texture2D" uid="uid://c4racjw3kt63k" path="res://Art/new1/how to play/büyük tuş.png" id="4_large"]
+[ext_resource type="PackedScene" path="res://scenes/ui/KeyCap.tscn" id="2_cap"]
+
+[node name="HowToPlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_how")
+next_scene = "res://scenes/the_level.tscn"
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1, 0.07, 0.17, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+
+[node name="Title" type="Label" parent="Center/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 84
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="Center/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 26
+
+[node name="Move" type="HBoxContainer" parent="Center/Content/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Keys" type="HBoxContainer" parent="Center/Content/Rows/Move"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="W" parent="Center/Content/Rows/Move/Keys" instance=ExtResource("2_cap")]
+key_text = "W"
+
+[node name="A" parent="Center/Content/Rows/Move/Keys" instance=ExtResource("2_cap")]
+key_text = "A"
+
+[node name="S" parent="Center/Content/Rows/Move/Keys" instance=ExtResource("2_cap")]
+key_text = "S"
+
+[node name="D" parent="Center/Content/Rows/Move/Keys" instance=ExtResource("2_cap")]
+key_text = "D"
+
+[node name="Description" type="Label" parent="Center/Content/Rows/Move"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "Move"
+vertical_alignment = 1
+
+[node name="Dash" type="HBoxContainer" parent="Center/Content/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Keys" type="HBoxContainer" parent="Center/Content/Rows/Dash"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Space" parent="Center/Content/Rows/Dash/Keys" instance=ExtResource("2_cap")]
+key_text = "SPACE"
+texture = ExtResource("4_large")
+
+[node name="Description" type="Label" parent="Center/Content/Rows/Dash"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "Dash"
+vertical_alignment = 1
+
+[node name="Throw" type="HBoxContainer" parent="Center/Content/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Keys" type="HBoxContainer" parent="Center/Content/Rows/Throw"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Lmb" parent="Center/Content/Rows/Throw/Keys" instance=ExtResource("2_cap")]
+key_text = "LMB"
+texture = ExtResource("3_medium")
+
+[node name="Description" type="Label" parent="Center/Content/Rows/Throw"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "Throw (hold to charge)"
+vertical_alignment = 1
+
+[node name="Ultimate" type="HBoxContainer" parent="Center/Content/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Keys" type="HBoxContainer" parent="Center/Content/Rows/Ultimate"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Rmb" parent="Center/Content/Rows/Ultimate/Keys" instance=ExtResource("2_cap")]
+key_text = "RMB"
+texture = ExtResource("3_medium")
+
+[node name="Description" type="Label" parent="Center/Content/Rows/Ultimate"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "Ultimate (when the bar is full)"
+vertical_alignment = 1
+
+[node name="Reload" type="HBoxContainer" parent="Center/Content/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Keys" type="HBoxContainer" parent="Center/Content/Rows/Reload"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="R" parent="Center/Content/Rows/Reload/Keys" instance=ExtResource("2_cap")]
+key_text = "R"
+
+[node name="Description" type="Label" parent="Center/Content/Rows/Reload"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "Reload"
+vertical_alignment = 1
+
+[node name="Goal" type="Label" parent="Center/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.68, 0.85, 1)
+theme_override_font_sizes/font_size = 40
+text = "Defeat the police to move on"
+horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="Center/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "PRESS ANY KEY TO CONTINUE"
+horizontal_alignment = 1
+
+[node name="InputTimer" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="InputTimer" to="." method="_on_input_timer_timeout"]

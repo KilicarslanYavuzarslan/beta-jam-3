@@ -1,10 +1,17 @@
 {
 	"lines": [
 		{
+			"speaker": { "tr": "Psikolog", "en": "Psychologist" },
+			"text": {
+				"tr": "O gün hakkında ne hatırlıyorsun?",
+				"en": "What do you remember about that day?"
+			}
+		},
+		{
 			"speaker": { "tr": "Oyuncu", "en": "Player" },
 			"text": {
-				"tr": "Evet... Herkese kar topu atıyorduk, kardeşim de yanımdaydı.",
-				"en": "Yes... We were throwing snowballs at everyone, my little sister was there too."
+				"tr": "Kar yağıyordu... Herkese kartopu atıyorduk. Kız kardeşim de oradaydı.",
+				"en": "It was snowing... We were throwing snowballs at everyone. My little sister was there too."
 			}
 		}
 	]
