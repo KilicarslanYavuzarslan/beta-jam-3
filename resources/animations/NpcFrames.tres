@@ -1,0 +1,86 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://djvb4hkqjllj2"]
+
+[ext_resource type="Texture2D" uid="uid://bhf0mv3l6h5xx" path="res://Art/Karakterler-20261212T063143Z-1-001/Karakterler/npc.png" id="1_tex"]
+
+[sub_resource type="AtlasTexture" id="Atlas_l0"]
+atlas = ExtResource("1_tex")
+region = Rect2(0, 35, 16, 32)
+margin = Rect2(8, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="Atlas_r0"]
+atlas = ExtResource("1_tex")
+region = Rect2(0, 0, 16, 31)
+margin = Rect2(8, 1, 16, 1)
+
+[sub_resource type="AtlasTexture" id="Atlas_l1"]
+atlas = ExtResource("1_tex")
+region = Rect2(21, 35, 17, 32)
+margin = Rect2(8, 0, 15, 0)
+
+[sub_resource type="AtlasTexture" id="Atlas_l2"]
+atlas = ExtResource("1_tex")
+region = Rect2(40, 35, 16, 32)
+margin = Rect2(8, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="Atlas_r1"]
+atlas = ExtResource("1_tex")
+region = Rect2(21, 0, 16, 31)
+margin = Rect2(8, 1, 16, 1)
+
+[sub_resource type="AtlasTexture" id="Atlas_r2"]
+atlas = ExtResource("1_tex")
+region = Rect2(41, 0, 16, 31)
+margin = Rect2(8, 1, 16, 1)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_l0")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_r0")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_l0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_l2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_l0")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_r1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_r0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_r2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_r0")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 8.0
+}]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SnowballStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/snowball_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+speed = 300.0
+max_range = 460.0
+arc_peak_height = 10.0
+damage = 1

@@ -1,16 +1,32 @@
 extends Node
 ## Global signal-only event bus (Autoload). Systems emit and listen here
-## without holding direct references to each other.
+## without holding references to each other. No state lives here: whoever
+## owns a fact (ComboManager, LevelProgress...) keeps it and announces changes.
 
-signal civilian_registered(civilian: Node)
-signal civilian_downed(civilian: Node)
+# --- Hits and combo ---
+## A hurtbox that counts for the combo was hit (see Hurtbox.reports_hits).
 signal target_hit(target: Node, damage: int, direction: Vector2)
+## A thrown snowball landed or hit a wall without hitting a target.
 signal snowball_missed
-signal combo_changed(streak: int, ratio: float)
+## Combo bar fill, 0..1.
+signal combo_bar_changed(ratio: float)
+## The bar just reached full: the ultimate can be cast.
 signal combo_full
+## Consecutive-hit counter (resets on a miss or timeout).
+signal streak_changed(streak: int)
 signal snow_fever_changed(active: bool)
-signal hit_feel_requested(hit_stop: float, shake_strength: float)
+## Placeholder hook for the music layer (M6): 1.0 is normal speed.
+signal music_speed_changed(speed: float)
+## The ultimate landed and did its damage; the bar should empty.
 signal ultimate_used
 
-var snow_fever_active: bool = false
-var combo_is_full: bool = false
+# --- Level progress ---
+signal civilian_downed(civilian: Node)
+## Civilians still standing (not counting Leo).
+signal remaining_changed(remaining: int)
+signal level_cleared
+
+# --- Player health ---
+signal player_health_changed(current: int, maximum: int)
+## Player health reached zero: the death screen takes over.
+signal player_died

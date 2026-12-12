@@ -5,7 +5,6 @@ extends CharacterBody2D
 ## calls down to or listens to.
 
 @export var stats: PlayerStats
-@export var snow_fever_speed_multiplier: float = 1.35
 
 var _charge_multiplier: float = 1.0
 var _fever_multiplier: float = 1.0
@@ -54,7 +53,7 @@ func _on_thrower_charging_changed(is_charging: bool) -> void:
 
 
 func _on_snow_fever_changed(active: bool) -> void:
-	_fever_multiplier = snow_fever_speed_multiplier if active else 1.0
+	_fever_multiplier = stats.snow_fever_speed_multiplier if active else 1.0
 
 
 func _on_dash_dash_finished() -> void:

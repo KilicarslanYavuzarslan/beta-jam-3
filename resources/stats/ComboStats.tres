@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ComboStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/combo_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+bar_per_hit = 0.34
+bar_decay_delay = 3.0
+bar_decay_time = 2.0
+fever_streak = 5
+streak_timeout = 3.0
+fever_duration = 6.0
+fever_hit_bonus = 1.0
+fever_music_speed = 1.15

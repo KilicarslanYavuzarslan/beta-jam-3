@@ -9,8 +9,10 @@ const EMPTY_COLOR := Color(1.0, 1.0, 1.0, 0.15)
 const DENIED_COLOR := Color(1.0, 0.35, 0.35, 1.0)
 
 @export var ammo: PlayerAmmo
+## The icon drawn for each tray slot.
+@export var slot_icon: Texture2D
 
-var _slots: Array[ColorRect] = []
+var _slots: Array[TextureRect] = []
 var _flash_tween: Tween
 var _reload_tween: Tween
 
@@ -20,7 +22,11 @@ var _reload_tween: Tween
 
 func _ready() -> void:
 	for i in ammo.stats.max_ammo:
-		var slot := ColorRect.new()
+		var slot := TextureRect.new()
+		slot.texture = slot_icon
+		slot.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		slot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		slot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		slot.custom_minimum_size = SLOT_SIZE
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_slot_row.add_child(slot)
@@ -35,7 +41,7 @@ func _ready() -> void:
 
 func _on_ammo_changed(current: int, _maximum: int) -> void:
 	for i in _slots.size():
-		_slots[i].color = FULL_COLOR if i < current else EMPTY_COLOR
+		_slots[i].modulate = FULL_COLOR if i < current else EMPTY_COLOR
 
 
 func _on_reload_started(duration: float) -> void:

@@ -1,97 +1,66 @@
 class_name PlayerUltimate
 extends Node
-## Right-click Ultimate (M2 2.5): launches a giant snowball toward the cursor
-## (clamped to max_range) that deals circle AoE damage on landing and empties
-## the combo bar.
+## Right-click ultimate (M2 2.5). With a full combo bar it throws a giant
+## snowball toward the cursor; where it lands, a circle blast hits every
+## target inside. Reads the bar state from Events and aim from PlayerAim;
+## never talks to the Player itself.
 
-@export var snowball_scene: PackedScene = preload("res://scenes/Snowball.tscn")
-@export var max_range: float = 220.0
-@export var speed: float = 420.0
-@export var arc_peak_height: float = 42.0
-@export var scale_multiplier: float = 2.6
-@export var aoe_radius: float = 68.0
-@export var aoe_damage: int = 5
+@export var aim: PlayerAim
+@export var snowball_scene: PackedScene
+@export var ring_scene: PackedScene
+@export var stats: UltimateStats
 
-@onready var _player: Node2D = get_parent()
+var _bar_full: bool = false
+## One ultimate at a time: the bar stays full until the blast lands.
+var _in_flight: bool = false
 
 
 func _ready() -> void:
-	if not InputMap.has_action(&"ultimate"):
-		InputMap.add_action(&"ultimate")
-		var ev := InputEventMouseButton.new()
-		ev.button_index = MOUSE_BUTTON_RIGHT
-		InputMap.action_add_event(&"ultimate", ev)
+	Events.combo_bar_changed.connect(_on_events_combo_bar_changed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ultimate"):
-		_try_cast_ultimate()
+	if event.is_action_pressed(&"ultimate") and _bar_full and not _in_flight:
+		_cast()
 
 
-func _try_cast_ultimate() -> void:
-	if not Events.combo_is_full:
-		return
+func _cast() -> void:
+	_in_flight = true
+	var origin := aim.global_position
+	var cursor_distance := origin.distance_to(aim.get_global_mouse_position())
 
-	Events.ultimate_used.emit()
-
-	var start: Vector2 = _player.global_position
-	var mouse_world: Vector2 = _player.get_global_mouse_position()
-	var to_mouse: Vector2 = mouse_world - start
-	var dist: float = clampf(to_mouse.length(), 16.0, max_range)
-	var dir: Vector2 = to_mouse.normalized() if to_mouse.length() > 0.001 else Vector2.RIGHT
-
-	var ball := snowball_scene.instantiate() as Area2D
+	var ball: Snowball = snowball_scene.instantiate()
+	# No collision: the giant ball flies over everything and only the blast hurts.
 	ball.collision_mask = 0
+	ball.reports_miss = false
 	get_tree().current_scene.add_child(ball)
-
-	var stats := SnowballStats.new()
-	stats.speed = speed
-	stats.arc_peak_height = arc_peak_height
-	stats.size_scale = scale_multiplier
-	stats.damage = aoe_damage
-
-	ball.launch(start, dir, dist, stats)
-	ball.tree_exiting.connect(_on_ultimate_landed.bind(start + dir * dist, dir))
+	ball.landed.connect(_on_ball_landed.bind(aim.direction))
+	ball.launch(origin, aim.direction, clampf(cursor_distance, stats.min_range, stats.max_range), stats.ball)
 
 
-func _on_ultimate_landed(impact_pos: Vector2, dir: Vector2) -> void:
-	if not is_inside_tree():
-		return
+func _on_events_combo_bar_changed(ratio: float) -> void:
+	_bar_full = ratio >= 1.0
 
-	_spawn_aoe_ring(impact_pos)
 
-	var space: PhysicsDirectSpaceState2D = _player.get_world_2d().direct_space_state
-	var shape := CircleShape2D.new()
-	shape.radius = aoe_radius
+func _on_ball_landed(impact: Vector2, throw_direction: Vector2) -> void:
+	var ring: AoeRing = ring_scene.instantiate()
+	get_tree().current_scene.add_child(ring)
+	ring.play(impact, stats.aoe_radius, stats.ring_color, stats.ring_fade_time)
 
+	var circle := CircleShape2D.new()
+	circle.radius = stats.aoe_radius
 	var query := PhysicsShapeQueryParameters2D.new()
-	query.shape = shape
-	query.transform = Transform2D(0.0, impact_pos)
+	query.shape = circle
+	query.transform = Transform2D(0.0, impact)
+	query.collision_mask = stats.target_mask
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
 
-	var hits: Array[Dictionary] = space.intersect_shape(query, 32)
-	for hit in hits:
-		var hurtbox := hit.get("collider") as Hurtbox
-		if hurtbox != null:
-			var push_dir: Vector2 = (hurtbox.global_position - impact_pos).normalized()
-			if push_dir.is_zero_approx():
-				push_dir = dir
-			hurtbox.take_hit(aoe_damage, push_dir)
+	for result in aim.get_world_2d().direct_space_state.intersect_shape(query, stats.max_targets):
+		var hurtbox := result["collider"] as Hurtbox
+		var push := (hurtbox.global_position - impact).normalized()
+		hurtbox.take_hit(stats.aoe_damage, push if not push.is_zero_approx() else throw_direction)
 
-
-func _spawn_aoe_ring(pos: Vector2) -> void:
-	var ring := Polygon2D.new()
-	var points := PackedVector2Array()
-	var segments: int = 28
-	for i in segments:
-		var angle: float = (float(i) / float(segments)) * TAU
-		points.append(Vector2.from_angle(angle) * aoe_radius)
-	ring.polygon = points
-	ring.color = Color(0.75, 0.92, 1.0, 0.55)
-	ring.global_position = pos
-	get_tree().current_scene.add_child(ring)
-
-	var tween := ring.create_tween()
-	tween.tween_property(ring, "modulate:a", 0.0, 0.35)
-	tween.tween_callback(ring.queue_free)
+	_in_flight = false
+	# After the blast, so its own hits do not refill the bar that this empties.
+	Events.ultimate_used.emit()

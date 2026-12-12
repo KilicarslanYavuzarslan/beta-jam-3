@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource("1_stats")
-speed = 180.0
+speed = 550.0
 min_range = 40.0
-max_range = 240.0
+max_range = 400.0
 arc_peak_height = 18.0
 throw_cooldown = 0.5
 size_scale = 2.0

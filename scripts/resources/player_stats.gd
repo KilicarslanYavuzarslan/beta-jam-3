@@ -13,6 +13,9 @@ extends Resource
 ## Share of max_speed kept while charging a big throw (0.4 = 40% speed).
 @export_range(0.0, 1.0, 0.05) var charge_speed_multiplier: float = 0.4
 
+## Speed factor while Snow Fever is active (1.35 = 35% faster).
+@export_range(1.0, 2.0, 0.05) var snow_fever_speed_multiplier: float = 1.35
+
 @export_group("Dash")
 ## Fixed dash length in world pixels (shorter only if a wall is in the way).
 @export var dash_distance: float = 80.0

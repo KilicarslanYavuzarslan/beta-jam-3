@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="FighterStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fighter_stats.gd" id="1_stats"]
+[ext_resource type="Resource" path="res://resources/stats/EnemySnowballStats.tres" id="2_throw"]
+
+[resource]
+script = ExtResource("1_stats")
+throw_stats = ExtResource("2_throw")

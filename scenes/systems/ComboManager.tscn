@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/combo_manager.gd" id="1_combo"]
+[ext_resource type="Resource" path="res://resources/stats/ComboStats.tres" id="2_stats"]
+
+[node name="ComboManager" type="Node"]
+script = ExtResource("1_combo")
+stats = ExtResource("2_stats")
+
+[node name="StreakTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="BarDelayTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="FeverTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="StreakTimer" to="." method="_on_streak_timer_timeout"]
+[connection signal="timeout" from="BarDelayTimer" to="." method="_on_bar_delay_timer_timeout"]
+[connection signal="timeout" from="FeverTimer" to="." method="_on_fever_timer_timeout"]

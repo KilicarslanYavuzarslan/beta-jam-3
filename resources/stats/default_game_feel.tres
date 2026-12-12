@@ -4,4 +4,10 @@
 
 [resource]
 script = ExtResource("1_l5rmd")
-metadata/_custom_type_script = "uid://bxjq26sladkxg"
+hit_stop_duration = 0.05
+hit_stop_time_scale = 0.05
+shake_strength = 2.0
+shake_duration = 0.18
+ultimate_shake_multiplier = 2.2
+hit_flash_duration = 0.14
+hit_flash_brightness = 2.5

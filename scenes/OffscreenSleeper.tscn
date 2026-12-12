@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/components/offscreen_sleeper.gd" id="1_sleeper"]
+
+[node name="OffscreenSleeper" type="VisibleOnScreenNotifier2D"]
+process_mode = 3
+rect = Rect2(-96, -96, 192, 160)
+script = ExtResource("1_sleeper")
+
+[connection signal="screen_entered" from="." to="." method="_on_screen_entered"]
+[connection signal="screen_exited" from="." to="." method="_on_screen_exited"]

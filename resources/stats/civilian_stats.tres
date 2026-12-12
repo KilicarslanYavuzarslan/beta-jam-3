@@ -4,3 +4,18 @@
 
 [resource]
 script = ExtResource("1_umiq2")
+max_health = 2
+stun_duration = 0.65
+heavy_hit_damage_threshold = 2
+knockback_speed = 175.0
+knockback_damping = 950.0
+wander_speed = 36.0
+flee_speed = 100.0
+acceleration = 420.0
+deceleration = 600.0
+sight_range = 130.0
+safe_distance = 190.0
+idle_duration_min = 0.8
+idle_duration_max = 2.0
+wander_duration_min = 1.0
+wander_duration_max = 2.4

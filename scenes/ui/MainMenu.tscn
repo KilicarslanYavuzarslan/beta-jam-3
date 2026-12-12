@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/ui/snowball_button.gd" id="7_sbtn"]
+[ext_resource type="Texture2D" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/start.png" id="2_start"]
+[ext_resource type="Texture2D" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/credits.png" id="3_credits"]
+[ext_resource type="Texture2D" path="res://Art/UI Design-20261212T063152Z-1-001/UI Design/exit.png" id="4_exit"]
+[ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/buton click.mp3" id="6_click"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+game_scene = "res://scenes/the_level.tscn"
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.62, 0.78, 0.92, 1)
+
+[node name="MenuBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="MenuBox"]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="Title" type="Label" parent="MenuBox/Buttons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.12, 0.25, 1)
+theme_override_font_sizes/font_size = 96
+text = "SNOWBALL DECEPTION"
+horizontal_alignment = 1
+
+[node name="Row" type="HBoxContainer" parent="MenuBox/Buttons"]
+layout_mode = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="StartButton" type="TextureButton" parent="MenuBox/Buttons/Row"]
+texture_filter = 1
+custom_minimum_size = Vector2(176, 176)
+layout_mode = 2
+texture_normal = ExtResource("2_start")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("7_sbtn")
+
+[node name="CreditsButton" type="TextureButton" parent="MenuBox/Buttons/Row"]
+texture_filter = 1
+custom_minimum_size = Vector2(176, 176)
+layout_mode = 2
+texture_normal = ExtResource("3_credits")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("7_sbtn")
+
+[node name="ExitButton" type="TextureButton" parent="MenuBox/Buttons/Row"]
+texture_filter = 1
+custom_minimum_size = Vector2(176, 176)
+layout_mode = 2
+texture_normal = ExtResource("4_exit")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("7_sbtn")
+
+[node name="CreditsBox" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="CreditsBox"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Heading" type="Label" parent="CreditsBox/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.12, 0.25, 1)
+theme_override_font_sizes/font_size = 64
+text = "YAPIMCILAR"
+horizontal_alignment = 1
+
+[node name="Names" type="Label" parent="CreditsBox/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.12, 0.25, 1)
+theme_override_font_sizes/font_size = 32
+text = "Saroz (kod)
+Sanatçılar (çizim ve ses)
+(isimler sonra eklenecek)"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="CreditsBox/Box"]
+custom_minimum_size = Vector2(320, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "GERİ"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_click")
+
+[node name="StartDelay" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+
+[connection signal="pressed" from="MenuBox/Buttons/Row/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MenuBox/Buttons/Row/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="MenuBox/Buttons/Row/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="CreditsBox/Box/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="timeout" from="StartDelay" to="." method="_on_start_delay_timeout"]
+[connection signal="mouse_entered" from="MenuBox/Buttons/Row/StartButton" to="MenuBox/Buttons/Row/StartButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MenuBox/Buttons/Row/StartButton" to="MenuBox/Buttons/Row/StartButton" method="_on_mouse_exited"]
+[connection signal="focus_entered" from="MenuBox/Buttons/Row/StartButton" to="MenuBox/Buttons/Row/StartButton" method="_on_focus_entered"]
+[connection signal="focus_exited" from="MenuBox/Buttons/Row/StartButton" to="MenuBox/Buttons/Row/StartButton" method="_on_focus_exited"]
+[connection signal="button_down" from="MenuBox/Buttons/Row/StartButton" to="MenuBox/Buttons/Row/StartButton" method="_on_button_down"]
+[connection signal="button_up" from="MenuBox/Buttons/Row/StartButton" to="MenuBox/Buttons/Row/StartButton" method="_on_button_up"]
+[connection signal="resized" from="MenuBox/Buttons/Row/StartButton" to="MenuBox/Buttons/Row/StartButton" method="_on_resized"]
+[connection signal="mouse_entered" from="MenuBox/Buttons/Row/CreditsButton" to="MenuBox/Buttons/Row/CreditsButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MenuBox/Buttons/Row/CreditsButton" to="MenuBox/Buttons/Row/CreditsButton" method="_on_mouse_exited"]
+[connection signal="focus_entered" from="MenuBox/Buttons/Row/CreditsButton" to="MenuBox/Buttons/Row/CreditsButton" method="_on_focus_entered"]
+[connection signal="focus_exited" from="MenuBox/Buttons/Row/CreditsButton" to="MenuBox/Buttons/Row/CreditsButton" method="_on_focus_exited"]
+[connection signal="button_down" from="MenuBox/Buttons/Row/CreditsButton" to="MenuBox/Buttons/Row/CreditsButton" method="_on_button_down"]
+[connection signal="button_up" from="MenuBox/Buttons/Row/CreditsButton" to="MenuBox/Buttons/Row/CreditsButton" method="_on_button_up"]
+[connection signal="resized" from="MenuBox/Buttons/Row/CreditsButton" to="MenuBox/Buttons/Row/CreditsButton" method="_on_resized"]
+[connection signal="mouse_entered" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_mouse_exited"]
+[connection signal="focus_entered" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_focus_entered"]
+[connection signal="focus_exited" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_focus_exited"]
+[connection signal="button_down" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_button_down"]
+[connection signal="button_up" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_button_up"]
+[connection signal="resized" from="MenuBox/Buttons/Row/ExitButton" to="MenuBox/Buttons/Row/ExitButton" method="_on_resized"]

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://7if1xma7qaj2"
+path="res://.godot/imported/kar topu sekme sesi.wav-ec80d0f20622d78caef854653252f444.sample"
+
+[deps]
+
+source_file="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/kar topu sekme sesi.wav"
+dest_files=["res://.godot/imported/kar topu sekme sesi.wav-ec80d0f20622d78caef854653252f444.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

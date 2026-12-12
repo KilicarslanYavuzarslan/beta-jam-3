@@ -12,12 +12,33 @@
 [ext_resource type="Script" path="res://scripts/player/charge_indicator.gd" id="10_indicator"]
 [ext_resource type="Script" path="res://scripts/player/player_dash.gd" id="11_dash"]
 [ext_resource type="Script" path="res://scripts/player/dash_trail.gd" id="12_trail"]
+[ext_resource type="Script" path="res://scripts/player/player_ultimate.gd" id="13_ultimate"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/AoeRing.tscn" id="14_ring"]
+[ext_resource type="Resource" path="res://resources/stats/UltimateStats.tres" id="15_ultstats"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="16_hurtbox"]
+[ext_resource type="Script" path="res://scripts/player/player_health.gd" id="17_health"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="18_healthnode"]
+[ext_resource type="Resource" path="res://resources/stats/PlayerHealthStats.tres" id="19_healthstats"]
+[ext_resource type="SpriteFrames" path="res://resources/animations/NpcFrames.tres" id="20_frames"]
+[ext_resource type="Script" path="res://scripts/components/character_animator.gd" id="21_anim"]
+[ext_resource type="Script" path="res://scripts/player/player_sfx.gd" id="30_sfx"]
+[ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/küçük kar topu atış.wav" id="31_snd"]
+[ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/büyük kar topu atış.wav" id="32_snd"]
+[ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/boş şarjör.wav" id="33_snd"]
+[ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/reloading sesi.wav" id="34_snd"]
+[ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/buzda kayma sesi.wav" id="35_snd"]
+[ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/alternatif kar topu sesi.wav" id="36_snd"]
+[ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/ıyy sesi.mp3" id="37_snd"]
+[ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/combo aktif sesi.wav" id="38_snd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(12, 6)
 
-[node name="Player" type="CharacterBody2D"]
-collision_mask = 32
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(16, 32)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_mask = 160
 motion_mode = 1
 script = ExtResource("1_player")
 stats = ExtResource("2_stats")
@@ -27,11 +48,30 @@ mouse_filter = 2
 offset_left = -8.0
 offset_top = -32.0
 offset_right = 8.0
-color = Color(0.9, 0.3, 0.3, 1)
+color = Color(0.9, 0.3, 0.3, 0)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Body"]
+texture_filter = 1
+position = Vector2(8, 32)
+sprite_frames = ExtResource("20_frames")
+animation = &"idle_right"
+autoplay = "idle_right"
+centered = false
+offset = Vector2(-16, -32)
 
 [node name="FeetShape" type="CollisionShape2D" parent="."]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_feet")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 256
+collision_mask = 0
+monitoring = false
+script = ExtResource("16_hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_hurt")
 
 [node name="Aim" type="Node2D" parent="."]
 position = Vector2(0, -16)
@@ -89,5 +129,74 @@ target = NodePath("..")
 process_callback = 0
 wait_time = 0.03
 
+[node name="Ultimate" type="Node" parent="." node_paths=PackedStringArray("aim")]
+script = ExtResource("13_ultimate")
+aim = NodePath("../Aim")
+snowball_scene = ExtResource("5_snowball")
+ring_scene = ExtResource("14_ring")
+stats = ExtResource("15_ultstats")
+
+[node name="PlayerHealth" type="Node" parent="." node_paths=PackedStringArray("hurtbox", "dash", "body")]
+script = ExtResource("17_health")
+stats = ExtResource("19_healthstats")
+hurtbox = NodePath("../Hurtbox")
+dash = NodePath("../Dash")
+body = NodePath("../Body")
+
+[node name="Health" type="Node" parent="PlayerHealth"]
+script = ExtResource("18_healthnode")
+
+[node name="InvulnerableTimer" type="Timer" parent="PlayerHealth"]
+one_shot = true
+
+[node name="CharacterAnimator" type="Node" parent="." node_paths=PackedStringArray("sprite", "body", "aim")]
+script = ExtResource("21_anim")
+sprite = NodePath("../Body/Sprite")
+body = NodePath("..")
+aim = NodePath("../Aim")
+
+[node name="UpdateTimer" type="Timer" parent="CharacterAnimator"]
+wait_time = 0.05
+autostart = true
+
+[node name="Sfx" type="Node" parent="." node_paths=PackedStringArray("ammo", "dash")]
+script = ExtResource("30_sfx")
+ammo = NodePath("../Ammo")
+dash = NodePath("../Dash")
+
+[node name="ThrowSmall" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("31_snd")
+volume_db = -4.0
+
+[node name="ThrowBig" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("32_snd")
+volume_db = -4.0
+
+[node name="Empty" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("33_snd")
+volume_db = -6.0
+
+[node name="Reload" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("34_snd")
+volume_db = -6.0
+
+[node name="Dash" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("35_snd")
+volume_db = -6.0
+
+[node name="Hit" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("36_snd")
+volume_db = -6.0
+
+[node name="TargetDown" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("37_snd")
+volume_db = -4.0
+
+[node name="Fever" type="AudioStreamPlayer" parent="Sfx"]
+stream = ExtResource("38_snd")
+volume_db = -6.0
+
 [connection signal="timeout" from="Ammo/ReloadTimer" to="Ammo" method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="DashTrail/SpawnTimer" to="DashTrail" method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="PlayerHealth/InvulnerableTimer" to="PlayerHealth" method="_on_invulnerable_timer_timeout"]
+[connection signal="timeout" from="CharacterAnimator/UpdateTimer" to="CharacterAnimator" method="_on_update_timer_timeout"]

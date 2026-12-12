@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/targets/fighter.gd" id="1_fighter"]
+[ext_resource type="Resource" path="res://resources/stats/FighterStats.tres" id="2_stats"]
+[ext_resource type="Resource" path="res://resources/stats/default_game_feel.tres" id="3_feel"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="5_health"]
+[ext_resource type="PackedScene" path="res://scenes/EnemySnowball.tscn" id="6_ball"]
+
+[ext_resource type="PackedScene" path="res://scenes/OffscreenSleeper.tscn" id="9_sleeper"]
+[ext_resource type="SpriteFrames" path="res://resources/animations/NpcFrames.tres" id="20_frames"]
+[ext_resource type="Script" path="res://scripts/components/character_animator.gd" id="21_anim"]
+[ext_resource type="Texture2D" path="res://resources/animations/NpcDeadTexture.tres" id="22_dead"]
+[ext_resource type="AudioStream" path="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/küçük kar topu atış.wav" id="30_throw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(16, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sight"]
+radius = 180.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_giveup"]
+radius = 260.0
+
+[node name="Fighter" type="CharacterBody2D" groups=["fighters"]]
+collision_layer = 0
+collision_mask = 96
+motion_mode = 1
+script = ExtResource("1_fighter")
+stats = ExtResource("2_stats")
+feel = ExtResource("3_feel")
+snowball_scene = ExtResource("6_ball")
+
+[node name="FootShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="Body" type="ColorRect" parent="."]
+offset_left = -8.0
+offset_top = -32.0
+offset_right = 8.0
+mouse_filter = 2
+color = Color(0.95, 0.55, 0.2, 0)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Body"]
+texture_filter = 1
+self_modulate = Color(1, 0.72, 0.5, 1)
+position = Vector2(8, 32)
+sprite_frames = ExtResource("20_frames")
+animation = &"idle_right"
+autoplay = "idle_right"
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="SnowAngelMark" type="ColorRect" parent="."]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+mouse_filter = 2
+color = Color(0.92, 0.97, 1, 0)
+
+[node name="DeadSprite" type="Sprite2D" parent="SnowAngelMark"]
+texture_filter = 1
+position = Vector2(12, 12)
+texture = ExtResource("22_dead")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="WindupBall" type="ColorRect" parent="."]
+visible = false
+offset_left = -3.0
+offset_top = -42.0
+offset_right = 3.0
+offset_bottom = -36.0
+mouse_filter = 2
+color = Color(0.95, 0.4, 0.3, 1)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_hurtbox")
+reports_hits = true
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("5_health")
+max_health = 5
+
+[node name="StateTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="PathTimer" type="Timer" parent="."]
+
+[node name="CooldownTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
+
+[node name="SightArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="SightArea"]
+shape = SubResource("CircleShape2D_sight")
+
+[node name="GiveUpArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="GiveUpArea"]
+shape = SubResource("CircleShape2D_giveup")
+
+[node name="OffscreenSleeper" parent="." node_paths=PackedStringArray("target") instance=ExtResource("9_sleeper")]
+rect = Rect2(-300, -200, 600, 400)
+target = NodePath("..")
+
+[node name="CharacterAnimator" type="Node" parent="." node_paths=PackedStringArray("sprite", "body")]
+script = ExtResource("21_anim")
+sprite = NodePath("../Body/Sprite")
+body = NodePath("..")
+
+[node name="UpdateTimer" type="Timer" parent="CharacterAnimator"]
+wait_time = 0.05
+autostart = true
+
+[node name="ThrowSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("30_throw")
+volume_db = -6.0
+max_distance = 500.0
+
+[connection signal="hit_taken" from="Hurtbox" to="." method="_on_hurtbox_hit_taken"]
+[connection signal="health_depleted" from="Health" to="." method="_on_health_health_depleted"]
+[connection signal="timeout" from="StateTimer" to="." method="_on_state_timer_timeout"]
+[connection signal="timeout" from="PathTimer" to="." method="_on_path_timer_timeout"]
+[connection signal="body_entered" from="SightArea" to="." method="_on_sight_area_body_entered"]
+[connection signal="body_exited" from="GiveUpArea" to="." method="_on_give_up_area_body_exited"]
+[connection signal="timeout" from="CharacterAnimator/UpdateTimer" to="CharacterAnimator" method="_on_update_timer_timeout"]
+[connection signal="health_depleted" from="Health" to="CharacterAnimator" method="stop"]

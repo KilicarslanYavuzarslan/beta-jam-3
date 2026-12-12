@@ -8,6 +8,7 @@ max_speed = 120.0
 acceleration = 1000.0
 deceleration = 1400.0
 charge_speed_multiplier = 0.4
+snow_fever_speed_multiplier = 1.35
 dash_distance = 80.0
 dash_speed = 520.0
 dash_cooldown = 0.7

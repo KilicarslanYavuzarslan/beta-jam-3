@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cimjjode2tf1p"
+path="res://.godot/imported/limonata içme sesi.wav-0d83b2e5805c799fc3c449a07e4a3742.sample"
+
+[deps]
+
+source_file="res://Art/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/limonata içme sesi.wav"
+dest_files=["res://.godot/imported/limonata içme sesi.wav-0d83b2e5805c799fc3c449a07e4a3742.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
