@@ -4,9 +4,8 @@ extends Control
 ## Ana oyundan geçiş:
 ##     get_tree().change_scene_to_file("res://scenes/ending/Ending.tscn")
 ## Metinler: res://scenes/ending/ending_dialogue.json
-## Arka plan: Stage/Frame/Background (TextureRect). Stage bir AspectRatioContainer (16:9, FIT);
-## farklı en-boy oranlarında görsel siyah kenarlıkla sığar ve DialogueBox görseldeki kutuya oturur.
-## Görseli değiştirirsen DialogueBox anchor değerlerini yeni kutunun konumuna göre güncelle.
+## Arka plan: "Background" (TextureRect, Keep Aspect Covered, Nearest filtre) ekranı tam kaplar.
+## Giriş yazısı: JSON'da "intro" başlığı ve alt yazısı boşsa giriş ekranı atlanır.
 
 ## Diyaloglar bitip ekran tamamen karardığında yayınlanır.
 signal ending_finished

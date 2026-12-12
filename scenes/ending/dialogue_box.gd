@@ -1,7 +1,6 @@
 class_name EndingDialogueBox
 extends Control
-## Visual Novel tarzı diyalog kutusu. Arka plan görselindeki boş kutunun üstüne oturur;
-## konumu Ending.tscn'de görsele göre oran (anchor) olarak verilir.
+## Visual Novel tarzı alt diyalog kutusu. Konumu Ending.tscn'de ekrana göre oran (anchor) olarak verilir.
 ## Konuşan adı boşsa (anlatıcı) ad kutusu gizlenir. Yazı harf harf (typewriter) gelir.
 ## Zamanlama Tween ile yapılır; _process kullanılmaz.
 

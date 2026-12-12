@@ -1,13 +1,10 @@
 {
 	"intro": {
-		"title": "Son Bölüm",
-		"subtitle": "Kar dindi. Geriye sadece beyaz duvarlar kaldı."
+		"title": "",
+		"subtitle": ""
 	},
 	"lines": [
-		{ "speaker": "", "text": "Odada sadece duvar saatinin tıkırtısı ve kulaklıktan sızan boğuk bir müzik vardı." },
-		{ "speaker": "Doktor", "text": "Yine o sokakları mı anlatacaksın? Kartoplarını, polisleri, kalabalığı?" },
-		{ "speaker": "Hasta", "text": "Hepsi gerçekti doktor. Kar yağıyordu, herkes peşimdeydi... ve ben sadece pizzamı istiyordum." },
-		{ "speaker": "Doktor", "text": "Anlıyorum. O zaman bugün en baştan başlayalım. Bana o karlı günü anlat." },
-		{ "speaker": "", "text": "Pencerenin dışında, mevsimi şaşırmış tek bir kar tanesi süzülüp camın kenarında eridi." }
+		{ "speaker": "Oyuncu", "text": "Hayır, biz kartopu oynamıyorduk." },
+		{ "speaker": "Doktor", "text": "Artık hatırlıyorsun." }
 	]
 }
