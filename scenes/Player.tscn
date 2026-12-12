@@ -153,6 +153,9 @@ script = ExtResource("18_healthnode")
 [node name="InvulnerableTimer" type="Timer" parent="PlayerHealth" unique_id=209964436]
 one_shot = true
 
+[node name="RegenTimer" type="Timer" parent="PlayerHealth"]
+one_shot = true
+
 [node name="CharacterAnimator" type="Node" parent="." unique_id=472345402 node_paths=PackedStringArray("sprite", "body", "aim", "ammo", "thrower")]
 script = ExtResource("21_anim")
 sprite = NodePath("../Body/Sprite")
@@ -205,5 +208,6 @@ volume_db = -6.0
 [connection signal="animation_finished" from="Body/Sprite" to="CharacterAnimator" method="_on_sprite_animation_finished"]
 [connection signal="timeout" from="Ammo/ReloadTimer" to="Ammo" method="_on_reload_timer_timeout"]
 [connection signal="timeout" from="DashTrail/SpawnTimer" to="DashTrail" method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="PlayerHealth/RegenTimer" to="PlayerHealth" method="_on_regen_timer_timeout"]
 [connection signal="timeout" from="PlayerHealth/InvulnerableTimer" to="PlayerHealth" method="_on_invulnerable_timer_timeout"]
 [connection signal="timeout" from="CharacterAnimator/UpdateTimer" to="CharacterAnimator" method="_on_update_timer_timeout"]

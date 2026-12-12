@@ -24,6 +24,14 @@ func take_damage(amount: int) -> void:
 		health_depleted.emit()
 
 
+## Gives back up to `amount` points, never above the maximum.
+func heal(amount: int) -> void:
+	if current == 0 or current == max_health:
+		return
+	current = mini(current + amount, max_health)
+	health_changed.emit(current, max_health)
+
+
 func restore() -> void:
 	current = max_health
 	health_changed.emit(current, max_health)

@@ -6,6 +6,12 @@ extends Resource
 @export_group("Health")
 @export var max_health: int = 5
 
+@export_group("Regeneration")
+## Seconds without being hit before health starts coming back (0 = never).
+@export var regen_delay: float = 5.0
+## Seconds between each point regained once it has started.
+@export var regen_interval: float = 2.5
+
 @export_group("Invulnerability")
 ## Seconds after a hit during which the player cannot be hit again.
 @export var hit_invulnerable_duration: float = 1.0

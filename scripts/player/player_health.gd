@@ -16,6 +16,7 @@ var _blink_tween: Tween
 
 @onready var _health: Health = $Health
 @onready var _invulnerable_timer: Timer = $InvulnerableTimer
+@onready var _regen_timer: Timer = $RegenTimer
 
 
 func _ready() -> void:
@@ -54,6 +55,7 @@ func _stop_blink() -> void:
 func _on_hurtbox_hit_taken(damage: int, _direction: Vector2) -> void:
 	_health.take_damage(damage)
 	Events.player_health_changed.emit(_health.current, _health.max_health)
+	_regen_timer.stop()
 	if _health.current == 0:
 		_stop_blink()
 		hurtbox.set_deferred("monitorable", false)
@@ -61,6 +63,7 @@ func _on_hurtbox_hit_taken(damage: int, _direction: Vector2) -> void:
 		return
 	_invulnerable_timer.start(stats.hit_invulnerable_duration)
 	_start_blink()
+	_start_regen(stats.regen_delay)
 	_refresh_hurtbox()
 
 
@@ -84,3 +87,17 @@ func _on_dash_dash_finished() -> void:
 	if _invulnerable_timer.time_left < stats.dash_iframes_after:
 		_invulnerable_timer.start(stats.dash_iframes_after)
 	_refresh_hurtbox()
+
+
+## Health comes back one point at a time after a quiet moment; a new hit
+## restarts the wait (see _on_hurtbox_hit_taken).
+func _start_regen(wait: float) -> void:
+	if stats.regen_delay > 0.0:
+		_regen_timer.start(wait)
+
+
+func _on_regen_timer_timeout() -> void:
+	_health.heal(1)
+	Events.player_health_changed.emit(_health.current, _health.max_health)
+	if _health.current < _health.max_health:
+		_start_regen(stats.regen_interval)

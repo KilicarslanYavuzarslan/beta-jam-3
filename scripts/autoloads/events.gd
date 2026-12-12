@@ -30,7 +30,9 @@ signal sister_killed
 
 # --- Cards ---
 ## The last police fighter is down: the card choice appears.
-signal police_cleared
+signal police_cleared(group: Node)
+## The player stands at a closed police gate ("defeat everyone" hint on/off).
+signal gate_warning_changed(active: bool)
 signal fighter_downed(fighter: Node)
 ## The player picked a card; whoever it buffs applies it.
 signal card_picked(card: CardData)

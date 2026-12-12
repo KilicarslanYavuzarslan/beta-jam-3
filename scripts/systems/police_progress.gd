@@ -24,4 +24,4 @@ func _on_events_fighter_downed(fighter: Node) -> void:
 		return
 	_remaining -= 1
 	if _remaining == 0:
-		Events.police_cleared.emit()
+		Events.police_cleared.emit(police)

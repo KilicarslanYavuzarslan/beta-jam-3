@@ -34,6 +34,10 @@
 
 [ext_resource type="PackedScene" path="res://scenes/ui/ReloadHint.tscn" id="42_hint"]
 
+[ext_resource type="PackedScene" path="res://scenes/PoliceGate.tscn" id="43_gate"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/GateHint.tscn" id="44_gatehint"]
+
 [node name="TheLevel" type="Node2D" unique_id=548905371]
 texture_filter = 1
 
@@ -154,6 +158,14 @@ position = Vector2(0, -104)
 collision_layer = 128
 size = Vector2(2880, 32)
 
+[node name="PoliceGate1" parent="." node_paths=PackedStringArray("police") instance=ExtResource("43_gate")]
+position = Vector2(1200, -104)
+police = NodePath("../Police")
+
+[node name="PoliceGate2" parent="." node_paths=PackedStringArray("police") instance=ExtResource("43_gate")]
+position = Vector2(2160, -104)
+police = NodePath("../Police2")
+
 [node name="Player" parent="." unique_id=1473728377 instance=ExtResource("1_player")]
 position = Vector2(120, 0)
 
@@ -168,6 +180,8 @@ ammo = NodePath("../../Player/Ammo")
 
 [node name="ReloadHint" parent="HUD" node_paths=PackedStringArray("ammo") instance=ExtResource("42_hint")]
 ammo = NodePath("../../Player/Ammo")
+
+[node name="GateHint" parent="HUD" instance=ExtResource("44_gatehint")]
 
 [node name="ComboBar" parent="HUD" unique_id=730973952 instance=ExtResource("8_combobar")]
 

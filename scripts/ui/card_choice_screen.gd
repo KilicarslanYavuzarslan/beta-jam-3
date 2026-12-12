@@ -31,7 +31,7 @@ func _ready() -> void:
 	Events.police_cleared.connect(_on_events_police_cleared)
 
 
-func _on_events_police_cleared() -> void:
+func _on_events_police_cleared(_group: Node) -> void:
 	_offer = cards.filter(func(card: CardData) -> bool: return not _picked.has(card))
 	if _offer.is_empty():
 		return

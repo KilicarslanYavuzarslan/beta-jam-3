@@ -31,6 +31,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="betaJam3"
 
+[gui]
+
+theme/custom_font="res://Fonts/PixelifySans.ttf"
+
 [input]
 
 move_up={
@@ -103,7 +107,3 @@ common/physics_interpolation=true
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-
-[gui]
-
-theme/custom_font="res://Fonts/PixelifySans.ttf"
