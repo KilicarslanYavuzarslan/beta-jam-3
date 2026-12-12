@@ -3,15 +3,29 @@
 		{
 			"speaker": { "tr": "Psikolog", "en": "Psychologist" },
 			"text": {
-				"tr": "O gün hakkında ne hatırlıyorsun?",
-				"en": "What do you remember about that day?"
+				"tr": "Geçen görüşmemizde o günden bahsetmeye başlamıştın. Devam etmek ister misin?",
+				"en": "In our last meeting you talked about that day. Would you like to continue?"
 			}
 		},
 		{
 			"speaker": { "tr": "Oyuncu", "en": "Player" },
 			"text": {
-				"tr": "Kar yağıyordu... Herkese kartopu atıyorduk. Kız kardeşim de oradaydı.",
-				"en": "It was snowing... We were throwing snowballs at everyone. My little sister was there too."
+				"tr": "Kar yağıyordu... Sokak kalabalıktı. Herkes kartopu savaşı yapıyordu. Ben de katıldım.",
+				"en": "It was snowing... The street was crowded. Everyone was in a snowball fight. I joined them too."
+			}
+		},
+		{
+			"speaker": { "tr": "Psikolog", "en": "Psychologist" },
+			"text": {
+				"tr": "Kız kardeşin de orada mıydı?",
+				"en": "Was your sister there too?"
+			}
+		},
+		{
+			"speaker": { "tr": "Oyuncu", "en": "Player" },
+			"text": {
+				"tr": "İleride beni bekliyordu. Ona gidecektim.",
+				"en": "She was waiting for me up ahead. I was going to go to her."
 			}
 		}
 	]

@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://bdj36g60nmv00" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Yelliz Irmak Atabay.png" id="name_yelliz"]
 [ext_resource type="Texture2D" uid="uid://d2jq4s6ixdjyw" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Kılıçaslan Yavuzaslan.png" id="name_kilic"]
 [ext_resource type="PackedScene" path="res://scenes/settings/SettingsMenu.tscn" id="20_settings"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/MenuSnow.tscn" id="21_snow"]
 
 
 [node name="MainMenu" type="Control" unique_id=1276052842]
@@ -41,6 +42,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.62, 0.78, 0.92, 1)
+
+[node name="MenuSnow" parent="." instance=ExtResource("21_snow")]
 
 [node name="MenuBox" type="CenterContainer" parent="." unique_id=2089770662]
 layout_mode = 1

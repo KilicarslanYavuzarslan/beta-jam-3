@@ -5,31 +5,45 @@
 	},
 	"lines": [
 		{
+			"speaker": { "tr": "Psikolog", "en": "Psychologist" },
+			"text": {
+				"tr": "Kız kardeşinle de kartopu oynadığınızı söylemiştin. Onunla vakit geçirmek sana iyi geliyordu sanırım.",
+				"en": "You said you played with your sister too. You liked spending time with her."
+			}
+		},
+		{
+			"speaker": { "tr": "Oyuncu", "en": "Player" },
+			"text": {
+				"tr": "Evet, o da bizimleydi. Çok eğleniyorduk.",
+				"en": "Yes, she was there too. we were having a lot of fun."
+			}
+		},
+		{
+			"speaker": { "tr": "Psikolog", "en": "Psychologist" },
+			"text": {
+				"tr": "Bugün hangi aydayız, hatırlıyor musun?",
+				"en": "Do you remember what month it is today?"
+			}
+		},
+		{
+			"speaker": { "tr": "Oyuncu", "en": "Player" },
+			"text": {
+				"tr": "Temmuz... Ama bunun ne önemi var?",
+				"en": "July... But why does that matter?"
+			}
+		},
+		{
+			"speaker": { "tr": "Psikolog", "en": "Psychologist" },
+			"text": {
+				"tr": "Sadece merak ettim. Peki, temmuz sıcağında karların neden hâlâ erimediğini hiç düşündün mü?",
+				"en": "I am just asking, Then, did you ever wonder why the snow never melted in the July heat?"
+			}
+		},
+		{
 			"speaker": { "tr": "Oyuncu", "en": "Player" },
 			"text": {
 				"tr": "Hayır... Biz kartopu oynamıyorduk...",
-				"en": "No... We weren't playing  snowball fight..."
-			}
-		},
-		{
-			"speaker": { "tr": "Psikolog", "en": "Psychologist" },
-			"text": {
-				"tr": "O gün sokaktaki insanları vurdun. Polisler seni durdurmaya çalıştı. Onlara da ateş ettin.",
-				"en": "That day you shot the people in the street. The police tried to stop you. You shot them too."
-			}
-		},
-		{
-			"speaker": { "tr": "Oyuncu", "en": "Player" },
-			"text": {
-				"tr": "Hayır... Ben...",
-				"en": "No... I..."
-			}
-		},
-		{
-			"speaker": { "tr": "Psikolog", "en": "Psychologist" },
-			"text": {
-				"tr": "Ve sonunda kız kardeşini de vurdun.",
-				"en": "You shot your sister too..."
+				"en": "No... We weren't playing with snowballs..."
 			}
 		}
 	]
