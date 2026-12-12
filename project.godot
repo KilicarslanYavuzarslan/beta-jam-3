@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Events="*uid://cwpi33gpuefuu"
 LanguageManager="*res://scripts/autoloads/language_manager.gd"
+AudioManager="*res://scripts/autoloads/audio_manager.gd"
 
 [display]
 

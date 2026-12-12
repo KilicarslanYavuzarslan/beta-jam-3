@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bqa6f1k5dooq4" path="res://Art/old/UI Design-20261212T063152Z-1-001/UI Design/start.png" id="2_start"]
 [ext_resource type="Texture2D" uid="uid://dfibujckkw2va" path="res://Art/old/UI Design-20261212T063152Z-1-001/UI Design/credits.png" id="3_credits"]
 [ext_resource type="Texture2D" uid="uid://cv1oymgx3bqp6" path="res://Art/old/UI Design-20261212T063152Z-1-001/UI Design/exit.png" id="4_exit"]
-[ext_resource type="AudioStream" uid="uid://bxrlnv3bqvl0a" path="res://Art/old/Ses Dosyaları-20261212T063148Z-1-001/Ses Dosyaları/buton click.mp3" id="6_click"]
+[ext_resource type="AudioStream" path="res://assets/audio/ui_click.mp3" id="6_click"]
 [ext_resource type="Script" uid="uid://cl63l2k0abrqu" path="res://scripts/ui/snowball_button.gd" id="7_sbtn"]
 [ext_resource type="Texture2D" uid="uid://b432dn8xm004t" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/creditsten geri dönme.png" id="8_back"]
 [ext_resource type="Texture2D" uid="uid://bxn2sihq46qg2" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/roles/game director.png" id="role_gamedir"]
@@ -379,6 +379,8 @@ script = ExtResource("7_sbtn")
 
 [node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1220008427]
 stream = ExtResource("6_click")
+volume_db = -4.0
+bus = &"SFX"
 
 [node name="StartDelay" type="Timer" parent="." unique_id=1166037021]
 wait_time = 0.25

@@ -46,6 +46,8 @@ func _ready() -> void:
 		button.pressed.connect(LanguageManager.set_language.bind(language))
 		button.mouse_entered.connect(_on_language_button_hover.bind(button, true))
 		button.mouse_exited.connect(_on_language_button_hover.bind(button, false))
+	for button: BaseButton in [_open_button, _back_button, _exit_to_menu_button, _exit_game_button, _turkish_button, _english_button]:
+		button.pressed.connect(AudioManager.play_ui_click)
 	LanguageManager.language_changed.connect(_on_language_changed)
 	if in_game:
 		# Ölüm ekranı ve final geçişi sırasında ayarlar kapanır ve gizlenir.

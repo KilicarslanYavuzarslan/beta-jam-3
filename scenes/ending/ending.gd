@@ -151,6 +151,8 @@ func _on_language_changed(_language: String) -> void:
 func _start_ending() -> void:
 	_state = State.FADING_OUT
 	_kill_active_tween()
+	# Son cümleden sonra ekran kararırken "gerçekliğe dönüş" sesi; oda uğultusu kararmayla söner.
+	AudioManager.play_reality_return(fade_out_seconds)
 	_fade.visible = true
 	_active_tween = create_tween()
 	if _dialogue_box.visible:

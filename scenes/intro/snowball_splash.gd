@@ -1,6 +1,6 @@
 extends Control
 ## Start'a basınca açılan kısa geçiş: kartopu uzaktan ekrana doğru hızla büyür,
-## dönerek gelir ve ekrana çarpar (beyaz flaş + sarsıntı + ses), sonra kararıp
+## dönerek gelir (büyük kartopu atış sesi) ve ekrana çarpar (beyaz flaş + sarsıntı + ses), sonra kararıp
 ## psikolog sahnesine (Intro) geçer. Tıklama / Space / Enter ile hemen geçilir.
 ## Tamamen Tween ile çalışır; _process kullanmaz.
 
@@ -40,6 +40,7 @@ func _ready() -> void:
 	_flash.modulate.a = 0.0
 	_fade.modulate.a = 0.0
 
+	AudioManager.play_big_throw()
 	_sequence = create_tween()
 	# Hızlanarak yaklaşır (uzaktan kameraya doğru).
 	_sequence.tween_property(_ball, "scale", Vector2.ONE * end_scale, fly_seconds) \
