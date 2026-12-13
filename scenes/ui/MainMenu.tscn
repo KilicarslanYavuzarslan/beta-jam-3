@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bpruimvco120b" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/roles/audio director.png" id="role_audio"]
 [ext_resource type="Texture2D" uid="uid://1xwbsn4w3j46" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Dilara Akdemir.png" id="name_dilara"]
 [ext_resource type="Texture2D" uid="uid://ckxbg7mg5e1rs" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Berra Çalışkan.png" id="name_berra"]
-[ext_resource type="Texture2D" uid="uid://bdj36g60nmv00" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Yelliz Irmak Atabay.png" id="name_yelliz"]
+[ext_resource type="Texture2D" uid="uid://chfoo2svw0hn7" path="res://Art/new1/kaeshiza.jpeg" id="name_yelliz"]
 [ext_resource type="Texture2D" uid="uid://d2jq4s6ixdjyw" path="res://Art/new1/Credits-20261212T124729Z-1-001/Credits/names/Kılıçaslan Yavuzaslan.png" id="name_kilic"]
 [ext_resource type="PackedScene" path="res://scenes/settings/SettingsMenu.tscn" id="20_settings"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/MenuSnow.tscn" id="21_snow"]
@@ -199,7 +199,7 @@ theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/NarrativeDesigner/Names"]
-texture_filter = 1
+texture_filter = 5
 custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
 texture = ExtResource("name_yelliz")
@@ -226,7 +226,7 @@ theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/ConceptArtist/Names"]
-texture_filter = 1
+texture_filter = 5
 custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
 texture = ExtResource("name_yelliz")
@@ -253,7 +253,7 @@ theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Name1" type="TextureRect" parent="CreditsBox/Center/CreditsScroll/CreditsList/Artists2D/Names"]
-texture_filter = 1
+texture_filter = 5
 custom_minimum_size = Vector2(300, 66)
 layout_mode = 2
 texture = ExtResource("name_yelliz")
